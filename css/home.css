@@ -5,11 +5,13 @@
 #bio { position:fixed; left:2vw; top:3.4vh; width:36vw; margin:0; }
 #l { position:fixed; right:2vw; top:3.4vh; display:flex; gap:1.5em; } #l a { padding:.35em 0; margin:-.35em 0; } #l a:hover { color:var(--red); }
 #n { position:fixed; left:2vw; bottom:4vh; width:min(31vw,420px); display:grid; } #n a { display:grid; grid-template-columns:2.4em 1fr; padding:.34em 0; } #n a[aria-current] { color:var(--red); } #n small { font-size:1em; font-variant-numeric:tabular-nums; }
-#d { position:fixed; left:2vw; bottom:calc(4vh + 10.6em); width:min(31vw,420px); margin:0; color:var(--soft); }
+#d { position:fixed; left:2vw; bottom:calc(4vh + 12.6em); width:min(31vw,420px); margin:0; color:var(--soft); }
+#n .gh { color:var(--soft); justify-self:start; margin-left:2.4em; display:block; } #n .gh:hover { color:var(--red); }
 @media (max-width:760px) {
   #bio { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
   #l { left:4vw; right:4vw; top:2.2vh; justify-content:space-between; } #l a { padding:.7em 0; margin:-.4em 0; }
   .home h1 { left:4vw; top:9vh; font-size:min(23vw,12.4vh); }
   #n { left:4vw; right:4vw; width:auto; bottom:10.5vh; } #n a { padding:.42em 0; }
-  #d { left:4vw; right:4vw; width:auto; bottom:auto; top:91vh; top:91svh; font-size:14px; }
+  #n .gh { position:fixed; right:4vw; top:91vh; top:91svh; margin:0; padding:0; font-size:14px; }
+  #d { left:4vw; right:26vw; width:auto; bottom:auto; top:91vh; top:91svh; font-size:14px; }
 }

@@ -12,7 +12,7 @@ const S={
  goggle(W,H,m){const r=m?Math.min(W*.185,(Y1-Y0)*.35):Math.min(W*.105,H*.24),cy=m?(Y0+Y1)/2:H*.5,x=m?W*.5-r*1.125:W*.6;for(let i=0;i<N;i++){const q=Math.ceil(N/2),L=i<q,k=(i%q)/q*Math.PI*2,cx=L?x:x+r*2.25;put(i,cx+Math.cos(k)*r,cy+Math.sin(k)*r,r*.42,r*.075,k*57.2958,i==0||i==q+(q>>1)?R:K)}},
  frappy(W,H,m){const x0=m?W*.04:W*.48,q=Math.ceil(N/2),w=(W*.98-x0)/q;for(let i=0;i<N;i++){const c=i%q,t=i<q,y0=m?Y0:H*.1,y1=m?Y1:H,z=y1-y0,gap=y0+z*(.42+.17*Math.sin(c/q*9));put(i,x0+c*w,t?y0:Math.min(y1,gap+z*.12),w*.62,t?Math.max(4,gap-z*.12-y0):Math.max(4,y1-gap-z*.12),0,c==20?R:K)}},
  codenames(W,H,m){const s=Math.min((m?W*.92:W*.5)/5,(m?Y1-Y0:H*.75)/5),x0=m?W*.04:W*.98-s*5,y0=m?Y0:H*.125;for(let i=0;i<N;i++){const c=i%25,q=Math.floor(i/25);put(i,x0+(c%5)*s+(q%2)*s*.46,y0+Math.floor(c/5)*s+(q>>1)*s*.46,q>3?0:s*.44,q>3?0:s*.44,0,[0,4,7,10,13,16,19,21,24].includes(c)?R:K)}}};
-let cur='stocks',timer=0;const links=[...document.querySelectorAll('#n a')],d=document.getElementById('d'),bio=document.getElementById('bio').textContent;
+let cur='stocks',timer=0;const links=[...document.querySelectorAll('#n a[data-id]')],d=document.getElementById('d'),bio=document.getElementById('bio').textContent;
 function go(id){cur=id;const small=innerWidth<=760;if(small){Y0=box('h1').bottom+14;Y1=box('#n').top-14}S[id](innerWidth,innerHeight,small);d.textContent=small&&id=='stocks'?bio:ME.projects.find(q=>q.id==id).d;links.forEach(a=>a.dataset.id==id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
 const stop=()=>{clearTimeout(timer);timer=0};
 links.forEach(a=>{a.onpointerenter=a.onfocus=()=>{stop();go(a.dataset.id)}});
