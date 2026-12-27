@@ -63,7 +63,7 @@ const had = new Set(['p', 'b', 'i']);
 function node(n) { if (n.text !== undefined) return `<div><em>"${esc(n.text.trim())}"</em></div>`; return `<div><span class="${had.has(n.tag) ? '' : 'auto'}">${esc(n.tag)}</span>${n.kids.map(node).join('')}</div>`; }
 function parser() { const k = +$('ch').value, done = k > chars.length, r = new G.Parser(SRC).run(done ? Infinity : k);
   $('src').innerHTML = `<b>${esc(chars.slice(0, Math.max(0, k - 1)).join(''))}</b>${k && !done ? `<u>${esc(chars[k - 1])}</u>` : ''}${esc(chars.slice(k).join(''))}`;
-  if (done) { $('stack').innerHTML = ''; $('tree').innerHTML = node(r); return; }
+  if (done || !r.open) { $('stack').innerHTML = ''; $('tree').innerHTML = node(r); return; }
   $('stack').innerHTML = r.open.map(n => `<span>${esc(n.tag)}</span>`).join('');
   // show the unfinished pile as one tree
   let t = null; for (const n of [...r.open].reverse()) t = { tag: n.tag, kids: [...n.kids, ...(t ? [t] : [])] }; $('tree').innerHTML = t ? node(t) : ''; }

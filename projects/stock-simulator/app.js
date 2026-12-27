@@ -152,7 +152,7 @@
     $('thead').innerHTML = COLS.map(([k, n]) => `<th scope="col"${S.sort[0] === k ? ` aria-sort="${S.sort[1] > 0 ? 'ascending' : 'descending'}"` : ''}><button type="button" data-k="${k}">${esc(n)}${S.sort[0] === k ? (S.sort[1] > 0 ? ' ↑' : ' ↓') : ''}</button></th>`).join('');
     const cut = S.more ? list : list.slice(0, 12);
     $('rows').innerHTML = cut.map(({ t, v }) => `<tr><td><button type="button" data-id="${esc(t.s.id)}">${esc(t.s.name)}</button><small>${esc(t.t)}</small></td><td><i style="--c:${color(t.src)}"></i>${label[t.src]}</td><td>${day(dates[t.i])}</td><td>${v.closed ? 'Sold ' + day(dates[t.x]) : 'Holding'}</td><td>${pct(v.r)}</td><td>${pct(v.m)}</td><td>${pct(v.r - v.m)}</td></tr>`).join('') || `<tr><td colspan="7">Nothing found.</td></tr>`;
-    $('more').hidden = list.length <= 12; $('more').textContent = S.more ? 'Show fewer' : `Show all ${list.length}`;
+    $('more').hidden = list.length <= 12; $('more').textContent = S.more ? 'Show fewer' : 'Show all';
   }
   $('thead').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; const k = b.dataset.k; S.sort = [k, S.sort[0] === k ? -S.sort[1] : (k === 'name' || k === 'src' ? 1 : -1)]; table(); $('thead').querySelector(`[data-k=${k}]`).focus(); };
   $('rows').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; S.pick = b.dataset.id; draw(); $('detail').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };

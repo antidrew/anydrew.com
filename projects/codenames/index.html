@@ -6,7 +6,7 @@
 <title>Codenames - Andrew Kim</title><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="A bot giving clues to a copy of itself won every game. Play with it, or watch it play.">
 <meta property="og:title" content="Codenames bots"><meta property="og:url" content="https://anydrew.com/projects/codenames/">
-<link rel="stylesheet" href="../../css/site.css"><link rel="stylesheet" href="../../css/story.css">
+<link rel="stylesheet" href="../../css/site.css?v=0aa08e12"><link rel="stylesheet" href="../../css/story.css?v=879e340b">
 <style>
 #play { display:grid; grid-template-columns:4fr 8fr; gap:20px; border:0; margin-bottom:9vh; }
 #say { display:flex; flex-direction:column; } #clue { font-size:clamp(2.6rem,5.4vw,5rem); font-weight:800; letter-spacing:-.06em; line-height:.95; margin:.1em 0 .12em; overflow-wrap:anywhere; } #clue span { color:var(--red); }
@@ -14,13 +14,13 @@
 #board { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; } #board button { min-height:clamp(58px,11.5vh,104px); padding:4px; border:0; background:#e4e4df; font-size:clamp(.8rem,1.5vw,1.3rem); font-weight:600; letter-spacing:-.02em; transition:background .2s,color .2s; overflow:hidden; }
 #board button:hover { background:#cfcfc9; color:var(--ink); } #board button.up { cursor:default; } #board .red.up { background:var(--red); color:#fff; } #board .blue.up { background:#2459d6; color:#fff; } #board .gray.up { background:#c4b99f; color:#3c3627; } #board .black.up { background:#111; color:#fff; }
 #board.key .red:not(.up) { box-shadow:inset 0 0 0 5px var(--red); } #board.key .blue:not(.up) { box-shadow:inset 0 0 0 5px #2459d6; } #board.key .gray:not(.up) { box-shadow:inset 0 0 0 5px #c4b99f; } #board.key .black:not(.up) { box-shadow:inset 0 0 0 5px #111; }
-#line { position:relative; height:330px; border-bottom:0; } #line .ax { position:absolute; left:0; right:0; top:50%; height:3px; background:var(--ink); } #line .stop { position:absolute; top:0; bottom:0; width:0; border-left:3px dashed var(--red); } #line span { position:absolute; white-space:nowrap; font-size:.95rem; line-height:22px; transform:translateX(-50%); } #line span.red { color:var(--red); font-weight:700; } #line span.hit { background:var(--red); color:#fff; padding:0 7px; } #line span.black { font-weight:800; }
+#line { position:relative; height:330px; border-bottom:0; } #line .ax { position:absolute; left:0; right:0; top:50%; height:3px; background:var(--ink); } #line .stop { position:absolute; top:0; bottom:0; width:0; border-left:3px dashed var(--red); } #line span { position:absolute; z-index:1; background:var(--bg); padding:0 3px; white-space:nowrap; font-size:.95rem; line-height:22px; transform:translateX(-50%); } #line span.red { color:var(--red); font-weight:700; } #line span.hit { background:var(--red); color:#fff; padding:0 7px; } #line span.black { font-weight:800; }
 .g100 { display:grid; grid-template-columns:repeat(25,1fr); gap:3px; margin:10px 0 26px; } .g100 i { aspect-ratio:1; background:#dededa; } .g100 i.w { background:var(--ink); } .g100 i.l { background:var(--red); } #two h3 { margin:0; font-size:1.1rem; display:flex; justify-content:space-between; }
 @media (max-width:860px) { #play { grid-template-columns:1fr; } #board { grid-row:1; } #board button { min-height:54px; font-size:13px; } #msg { min-height:0; } #line { height:380px; } #line span { font-size:13px; } }
 </style>
 </head>
 <body>
-<header class="top"><a class="me" href="../../"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M7 2.5 1.5 8 7 13.5M2 8h13"/></svg><span>Andrew Kim</span></a><script src="../../js/back.js"></script></header>
+<header class="top"><a class="me" href="../../"><svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 16 16"><path d="M7 2.5 1.5 8 7 13.5M2 8h13"/></svg><span>Andrew Kim</span></a><script src="../../js/back.js?v=42acb91d"></script></header>
 <main class="story">
 <h1>Codenames</h1>
 <p class="head">A bot giving clues to a copy of itself won every game. You try.</p>
@@ -36,8 +36,8 @@
 <section><div class="x"><h2>From the paper</h2><p>We tested every pair over 30 games. Bots that learned from text won most of their games together, and all of them with their own copy.</p></div>
 <div class="v" style="display:grid;grid-template-columns:1fr 1fr;gap:20px"><div><span class="big">100%</span><p>wins with a copy</p></div><div><span class="big" style="color:var(--red)">37%</span><p>best result with a WordNet guesser</p></div><p class="q" style="grid-column:1/-1;max-width:34em">Written in 2019 at Cal Poly Pomona with Maxim Ruzmaykin, Aaron Truong and Adam Summerville. The bots on this page are a smaller rebuild using GloVe, one of the methods we tested. They know fewer words, so even a matching pair slips up now and then.</p></div></section>
 
-<footer><a href="../../pdf/codenames.pdf">Read the paper (PDF)</a><a href="../goggle-chrome/">Next: Goggle Chrome</a></footer>
+<footer><a href="../../pdf/codenames.pdf">Read the paper (PDF)</a><a href="../stock-simulator/">Next: Paper trading</a></footer>
 </main>
-<script src="words.js"></script><script src="bots.js"></script><script src="page.js"></script>
+<script src="words.js?v=4840d9a1"></script><script src="bots.js?v=7f132587"></script><script src="page.js?v=fdf6b6f2"></script>
 </body>
 </html>

@@ -8,11 +8,11 @@
     <meta property="og:description" content="Tracks trades by company insiders and Congress against the S&amp;P 500.">
     <meta property="og:url" content="https://anydrew.com/projects/stock-simulator/">
     <title>Paper trading - Andrew Kim</title><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="stylesheet" href="../../css/site.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../../css/site.css?v=0aa08e12">
+    <link rel="stylesheet" href="style.css?v=1d9da218">
 </head>
 <body>
-    <header class="top"><a class="me" href="../../"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M7 2.5 1.5 8 7 13.5M2 8h13"/></svg><span>Andrew Kim</span></a><script src="../../js/back.js"></script><nav class="tabs"><a href="./" aria-current="page">Results</a><a href="beat-congress/">Beat Congress</a></nav></header>
+    <header class="top"><a class="me" href="../../"><svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 16 16"><path d="M7 2.5 1.5 8 7 13.5M2 8h13"/></svg><span>Andrew Kim</span></a><script src="../../js/back.js?v=42acb91d"></script><nav class="tabs"><a href="./" aria-current="page">Results</a><a href="beat-congress/">Beat Congress</a></nav></header>
     <main class="sim">
         <header>
             <h1>Paper trading</h1>
@@ -50,10 +50,10 @@
             <section aria-labelledby="h-rules">
                 <div class="head"><h2 id="h-rules">Settings</h2></div>
                 <div class="rules">
-                    <label>Sell after <output id="o-hold"></output><input id="hold" type="range" min="7" max="180" step="1"></label>
-                    <label>Amount per pick <output id="o-stake"></output><input id="stake" type="range" min="100" max="10000" step="100"></label>
-                    <label>Trading fee <output id="o-cost"></output><input id="cost" type="range" min="0" max="1" step="0.05"></label>
-                    <label>Max from one insider <output id="o-maxShare"></output><input id="maxShare" type="range" min="35" max="100" step="5"></label>
+                    <label>Sell after <output id="o-hold"></output><input id="hold" type="range" aria-label="Sell after" min="7" max="180" step="1"></label>
+                    <label>Amount per pick <output id="o-stake"></output><input id="stake" type="range" aria-label="Amount per pick" min="100" max="10000" step="100"></label>
+                    <label>Trading fee <output id="o-cost"></output><input id="cost" type="range" aria-label="Trading fee" min="0" max="1" step="0.05"></label>
+                    <label>Max from one insider <output id="o-maxShare"></output><input id="maxShare" type="range" aria-label="Max from one insider" min="35" max="100" step="5"></label>
                 </div>
                 <button id="reset" type="button" class="plain" hidden>Reset</button>
             </section>
@@ -72,7 +72,7 @@
                     <dt>Congress</dt><dd>2+ House members buy within 45 days. No Senate. <a href="https://disclosures-clerk.house.gov/FinancialDisclosure">House Clerk</a></dd>
                     <dt>Lobbying</dt><dd>Top 5 increases each quarter, out of 30 big companies. <a href="https://lda.gov">LDA.gov</a></dd>
                     <dt>Contracts</dt><dd>Top 5 increases each quarter, out of 29 contractors. 90 days behind. <a href="https://www.usaspending.gov">USAspending</a></dd>
-                    <dt>2 or more</dt><dd>Showed up in 2 of the above within 90 days.</dd>
+                    <dt>2 or more</dt><dd>Showed up in 2 of the above within 90 days. Not added to All.</dd>
                     <dt>Trades</dt><dd>Buy at the next open, sell after 90 days. No dividends.</dd>
                 </dl>
                 <p class="fine">Everything before <span id="live"></span> is a backtest, after that it's live. Might be missing delisted companies. Skips Anthropic (ANT) since I used Claude to build it. Not investment advice.</p>
@@ -81,7 +81,7 @@
         </div>
     </main>
     <div id="tip" class="tip" role="tooltip" hidden></div>
-    <script src="sim.js"></script>
-    <script src="app.js"></script>
+    <script src="sim.js?v=1a3c1cd4"></script>
+    <script src="app.js?v=c8196575"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@
 <title>Obvious in Hindsight - Andrew Kim</title><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="A small coding AI finds the right file, then writes the wrong fix. Results from 5,775 attempts.">
 <meta property="og:title" content="A small coding AI finds the right file, then writes the wrong fix"><meta property="og:url" content="https://anydrew.com/projects/obvious-in-hindsight/">
-<link rel="stylesheet" href="../../css/site.css"><link rel="stylesheet" href="../../css/story.css">
+<link rel="stylesheet" href="../../css/site.css?v=0aa08e12"><link rel="stylesheet" href="../../css/story.css?v=879e340b">
 <style>
 .h { display:grid; grid-template-columns:minmax(0,1fr) 4.2em; gap:0 16px; align-items:end; padding:12px 0 14px; border-bottom:1px solid var(--line); } .h label { font-weight:600; } .h output { text-align:right; font-size:1.7rem; font-weight:700; letter-spacing:-.04em; font-variant-numeric:tabular-nums; line-height:1; } .h .t { grid-column:1/-1; position:relative; }
 .h .bar { position:relative; height:22px; background:#e7e7e2; margin-top:8px; } .h .bar i { position:absolute; left:0; top:0; bottom:0; background:var(--ink); width:0; transition:width .9s cubic-bezier(.2,.8,.2,1); } .h .bar.best i { background:var(--red); } .h .bar b { position:absolute; top:-5px; bottom:-5px; width:3px; background:var(--ink); outline:2px solid var(--bg); }
@@ -14,13 +14,13 @@
 #runs { display:grid; grid-template-columns:repeat(16,1fr); gap:5px; margin-top:18px; } #runs i { aspect-ratio:1; background:#dededa; transition:background .25s; } #runs i.on { background:var(--ink); } #runs i.flip { box-shadow:inset 0 0 0 4px var(--red); }
 #reqs { margin-top:20px; display:grid; gap:18px; } #reqs h3 { font-size:1rem; font-weight:600; margin:0 0 8px; display:flex; justify-content:space-between; gap:12px; } #reqs h3 span { font-variant-numeric:tabular-nums; } .d { display:flex; flex-wrap:wrap; gap:4px; } .d button { min-height:0; padding:0; width:21px; height:21px; border:2px solid var(--ink); background:none; transition:background .3s; } .d button.y { background:var(--ink); } .d button.p { background:linear-gradient(135deg,var(--ink) 50%,transparent 50%); } .d button:hover, .d button.on { border-color:var(--red); outline:2px solid var(--red); background:none; } .d button.y.on, .d button.y:hover { background:var(--ink); }
 #say { border:2px solid var(--ink); background:#fff; padding:16px 18px; margin-top:20px; min-height:7em; } #say p { margin:0; } #say p+p { margin-top:6px; color:var(--soft); }
-.two { display:grid; grid-template-columns:1fr 1fr; gap:20px; } .two p { margin:.5em 0 0; }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:20px; } .two .big { white-space:nowrap; } .two p { margin:.5em 0 0; }
 #f label { display:block; font-weight:600; margin:0 0 6px; } #f textarea { margin-bottom:16px; min-height:64px; font-family:inherit; } #cnt.over { color:var(--red); }
-@media (max-width:860px) { #runs { grid-template-columns:repeat(8,1fr); max-width:420px; } .d button { width:26px; height:26px; } }
+@media (max-width:860px) { .two { grid-template-columns:1.7fr 1fr; } .two .big { font-size:clamp(2rem,9vw,3.4rem); } #runs { grid-template-columns:repeat(8,1fr); max-width:420px; } .d button { width:26px; height:26px; } }
 </style>
 </head>
 <body>
-<header class="top"><a class="me" href="../../"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M7 2.5 1.5 8 7 13.5M2 8h13"/></svg><span>Andrew Kim</span></a><script src="../../js/back.js"></script></header>
+<header class="top"><a class="me" href="../../"><svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 16 16"><path d="M7 2.5 1.5 8 7 13.5M2 8h13"/></svg><span>Andrew Kim</span></a><script src="../../js/back.js?v=42acb91d"></script></header>
 <main class="story">
 <h1>Obvious in Hindsight</h1>
 <p class="head">A small coding AI finds the right file, then writes the wrong fix.</p>
@@ -42,6 +42,6 @@
 
 <footer><a href="https://github.com/antidrew/obvious-in-hindsight/blob/main/paper/writeup.md">Read the paper</a><a href="https://github.com/antidrew/obvious-in-hindsight">Code and all 5,775 attempts</a><a href="../goggle-chrome/">Next: Goggle Chrome</a></footer>
 </main>
-<script src="data.js"></script><script src="page.js"></script>
+<script src="data.js?v=18ccde3a"></script><script src="page.js?v=dd3d7ce9"></script>
 </body>
 </html>

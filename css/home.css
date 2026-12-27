@@ -7,8 +7,8 @@
 #c a:not(.sw) { display:grid; place-items:center; width:34px; height:36px; } #c a:not(.sw):hover { color:var(--red); } #c svg { width:18px; height:18px; fill:currentColor; }
 #b { position:fixed; left:2vw; bottom:4vh; width:min(31vw,420px); }
 #d { margin:0 0 .5em; color:var(--soft); text-wrap:balance; }
-#n { display:grid; } #n a { display:grid; grid-template-columns:2.4em 1fr; padding:.28em 0; } #n a[aria-current] { color:var(--red); } #n small { font-size:1em; font-variant-numeric:tabular-nums; }
-@media (max-height:740px) and (min-width:761px) { #b { width:min(41vw,520px); } #n { grid:repeat(3,auto) / auto-flow 1fr; } }
+#n { display:grid; } #n a { display:grid; grid-template-columns:2.4em 1fr; padding:.28em 0; } #n a[aria-current] { color:var(--red); } #n span { white-space:nowrap; } #n small { font-size:1em; font-variant-numeric:tabular-nums; }
+@media (max-height:740px) and (min-width:761px) { #b { width:min(41vw,520px); } #n { grid:repeat(3,auto) / auto-flow max-content; column-gap:28px; } }
 @media (max-width:760px) {
   .home { font-size:15px; }
   #a { left:4vw; right:4vw; top:2.6vh; } .home h1 { --f:min(23vw,12.4vh); }
