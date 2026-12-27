@@ -19,6 +19,7 @@ jobs:
       - run: node --test projects/stock-simulator/tests/sim.test.js
       - run: python projects/stock-simulator/collector/test_collect.py
       - run: python projects/stock-simulator/collector/collect.py
+      - run: node projects/stock-simulator/collector/picks.js
       - name: Save results
         run: |
           git config user.name "github-actions[bot]"

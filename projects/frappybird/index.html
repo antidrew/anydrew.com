@@ -1,36 +1,22 @@
 <!DOCTYPE html>
-<html lang="en-us">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Frappy Bird - Andrew</title>
-    <link rel="shortcut icon" href="TemplateData/favicon.ico">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frappy Bird - Andrew Kim</title>
     <link rel="stylesheet" href="TemplateData/style.css">
-    <link rel="stylesheet" href="../../stylesheet/font-awesome-4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" type='text/css' media='all' href="../../stylesheet/webslides.css">
+    <link rel="stylesheet" href="../../css/site.css">
+    <style>
+        .game { position:relative; width:min(1280px, 100vw - 2.2rem, (100svh - 130px) * 16 / 9); aspect-ratio:16/9; margin:0 auto; overflow:hidden; background:#1f1f1f; }
+        #unityContainer { position:absolute; inset:0; width:100% !important; height:100% !important; } #unityContainer canvas { width:100% !important; height:100% !important; }
+        .top button { font:inherit; color:inherit; background:none; border:0; padding:.5rem 0; cursor:pointer; } .top button:hover { color:var(--red); }
+    </style>
     <script src="TemplateData/UnityProgress.js"></script>
     <script src="Build/UnityLoader.js"></script>
-    <script>
-      var unityInstance = UnityLoader.instantiate("unityContainer", "Build/webgl.json", {onProgress: UnityProgress});
-    </script>
-  </head>
-
-  <body>
-
-    <header>
-      <div class="wrap">
-        <p>
-          <a href="../../projects.html" title="Go Back"><b style="color:black"><i class="fa fa-arrow-left" aria-hidden="true"></i> Projects</b></a>
-        </p>
-      </div>
-    </header>
-
-    <div class="webgl-content">
-      <div id="unityContainer" style="width: 1280px; height: 720px"></div>
-      <div class="footer">
-        <div class="webgl-logo"></div>
-        <div class="fullscreen" onclick="unityInstance.SetFullscreen(1)"></div>
-        <div class="title">Frappy Bird</div>
-    </div>
-  </body>
+    <script>var unityInstance = UnityLoader.instantiate("unityContainer", "Build/webgl.json", { onProgress: UnityProgress });</script>
+</head>
+<body>
+    <header class="top"><a class="me" href="../../">Andrew Kim</a><button type="button" onclick="unityInstance.SetFullscreen(1)">Fullscreen</button></header>
+    <main class="game"><div id="unityContainer"></div></main>
+</body>
 </html>

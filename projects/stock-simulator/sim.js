@@ -38,7 +38,7 @@
         const p = partners[partners.length - 1];
         last = list[i].public;
         out.push({ id: 'overlap-' + t + '-' + last, src: 'overlap', t, name: list[i].name, public: last,
-          why: 'Showed up in 2 datasets: ' + p.src + ' (' + p.public + ') and ' + list[i].src + ' (' + list[i].public + ').' });
+          why: 'In both ' + p.src + ' and ' + list[i].src + '.' });
       }
     }
     return out;

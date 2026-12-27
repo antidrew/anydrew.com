@@ -3,26 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Can you beat the S&amp;P 500 by copying insiders, Congress, lobbying and government contracts? Real filings, fake money.">
-    <meta property="og:title" content="Paper Trading Simulator - Andrew Kim">
-    <meta property="og:description" content="Can you beat the S&amp;P 500 by copying insiders, Congress, lobbying and government contracts? Real filings, fake money.">
+    <meta name="description" content="Buys what insiders and Congress buy, with fake money.">
+    <meta property="og:title" content="Stock simulator - Andrew Kim">
+    <meta property="og:description" content="Buys what insiders and Congress buy, with fake money.">
     <meta property="og:url" content="https://anydrew.com/projects/stock-simulator/">
-    <title>Paper Trading Simulator - Andrew Kim</title>
-    <link rel="stylesheet" href="../../css/styles.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
+    <title>Stock simulator - Andrew Kim</title>
+    <link rel="stylesheet" href="../../css/site.css">
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="../../pics/favicon.ico" type="image/x-icon">
 </head>
 <body>
-    <nav class="sidenav" aria-label="Primary navigation">
-        <a href="../../index.html">HOME</a>
-        <a href="../../projects.html" class="active">PROJECTS</a>
-        <a href="../../contact.html">CONTACT</a>
-    </nav>
-    <main class="container sim">
+    <header class="top"><a class="me" href="../../">Andrew Kim</a></header>
+    <main class="sim">
         <header>
-            <h1>Paper Trading Simulator</h1>
-            <p class="lede">I was curious if you could beat the S&amp;P 500 just by copying public filings, so this buys every one that fits the rules with fake money. The same amount goes into an S&amp;P 500 fund on the same day. No real money here.</p>
+            <h1>Stock simulator</h1>
+            <p class="lede">Buys $1,000 of whatever insiders and Congress are buying, plus companies with big jumps in lobbying or government contracts. Fake money. Compared to the S&amp;P 500.</p>
         </header>
 
         <p id="loading" role="status">Loading filings and prices…</p>
@@ -42,53 +36,46 @@
             </section>
 
             <section aria-labelledby="h-picks">
-                <div class="head"><h2 id="h-picks">Every pick vs the S&amp;P 500</h2><p>Each dot is a stock. Right side means it beat the S&amp;P. Click one to see why it got picked.</p></div>
+                <div class="head"><h2 id="h-picks">Picks vs S&amp;P 500</h2></div>
                 <div id="swarm" class="plot"></div>
                 <div id="detail" class="detail" aria-live="polite"></div>
             </section>
 
             <section aria-labelledby="h-line">
-                <div class="head"><h2 id="h-line">How it went over time</h2>
-                    <div class="seg" role="group" aria-label="Chart measure"><button type="button" data-m="diff" aria-pressed="true">Vs the S&amp;P</button><button type="button" data-m="r" aria-pressed="false">Just the gains</button></div></div>
+                <div class="head"><h2 id="h-line">Over time</h2>
+                    <div class="seg" role="group" aria-label="Chart measure"><button type="button" data-m="diff" aria-pressed="true">vs S&amp;P 500</button><button type="button" data-m="r" aria-pressed="false">Return</button></div></div>
                 <div id="lines" class="plot"></div>
             </section>
 
             <section aria-labelledby="h-rules">
-                <div class="head"><h2 id="h-rules">Mess with the rules</h2><p>Everything on the page updates. It's easy to find rules that look great on old data, that doesn't mean they'll work later.</p></div>
+                <div class="head"><h2 id="h-rules">Settings</h2></div>
                 <div class="rules">
                     <label>Sell after <output id="o-hold"></output><input id="hold" type="range" min="7" max="180" step="1"></label>
                     <label>Amount per pick <output id="o-stake"></output><input id="stake" type="range" min="100" max="10000" step="100"></label>
-                    <label>Trading cost, each way <output id="o-cost"></output><input id="cost" type="range" min="0" max="1" step="0.05"></label>
-                    <label>Largest insider's share <output id="o-maxShare"></output><input id="maxShare" type="range" min="35" max="100" step="5"></label>
+                    <label>Trading fee <output id="o-cost"></output><input id="cost" type="range" min="0" max="1" step="0.05"></label>
+                    <label>Max from one insider <output id="o-maxShare"></output><input id="maxShare" type="range" min="35" max="100" step="5"></label>
                 </div>
                 <button id="reset" type="button" class="plain" hidden>Reset</button>
             </section>
 
             <section aria-labelledby="h-table">
                 <div class="head"><h2 id="h-table">All picks</h2>
-                    <label class="find">Find <input id="find" type="search" placeholder="Company or ticker"></label></div>
+                    <label class="find"><input id="find" type="search" placeholder="Search" aria-label="Search picks"></label></div>
                 <div class="tablewrap"><table><thead><tr id="thead"></tr></thead><tbody id="rows"></tbody></table></div>
                 <button id="more" type="button" class="plain"></button>
             </section>
 
             <section aria-labelledby="h-how" class="how">
-                <h2 id="h-how">How it works</h2>
+                <h2 id="h-how">Rules</h2>
                 <dl>
-                    <dt>Insider buying</dt><dd>3 or more insiders (execs, directors, big owners) buy their own company's stock within 2 weeks, $200k+ total. If a bunch of them bought on the same day at the same price it only counts as one, since that's usually just an employee plan. From SEC Form 4 filings, through OpenInsider.</dd>
-                    <dt>Congress</dt><dd>2 or more House members buy the same stock within 45 days. Skips trades they reported more than 60 days later. No Senate yet, and no scanned paper forms. From the House Clerk.</dd>
-                    <dt>Lobbying</dt><dd>Every quarter, the 5 companies that raised their lobbying spending the most vs last year. Only checks 30 big companies. From LDA.gov.</dd>
-                    <dt>Federal contracts</dt><dd>Same idea, but with new government contract money. Checks around 30 contractors. Defense contracts get posted 90 days late, so this one is always behind. From USAspending.gov.</dd>
-                    <dt>In two datasets</dt><dd>Stocks that showed up in 2 different datasets within 90 days.</dd>
-                    <dt>Buying and selling</dt><dd>Buys at the open the next trading day after the filing is out. Sells at the close after 90 days. Dividends aren't counted for either side.</dd>
+                    <dt>Insiders</dt><dd>3+ insiders buy within 14 days, $200k+ total. Same day and same price counts as one. <a href="http://openinsider.com">OpenInsider</a></dd>
+                    <dt>Congress</dt><dd>2+ House members buy within 45 days. No Senate. <a href="https://disclosures-clerk.house.gov/FinancialDisclosure">House Clerk</a></dd>
+                    <dt>Lobbying</dt><dd>Top 5 increases each quarter, out of 30 big companies. <a href="https://lda.gov">LDA.gov</a></dd>
+                    <dt>Contracts</dt><dd>Top 5 increases each quarter, out of 29 contractors. 90 days behind. <a href="https://www.usaspending.gov">USAspending</a></dd>
+                    <dt>2 or more</dt><dd>Showed up in 2 of the above within 90 days.</dd>
+                    <dt>Trades</dt><dd>Buy at the next open, sell after 90 days. No dividends.</dd>
                 </dl>
-                <h2>Before you trust any of this</h2>
-                <ul>
-                    <li><strong>Everything before <span id="live"></span> is a replay.</strong> The rules were made after those prices already happened, so don't read too much into it. After that it's live.</li>
-                    <li>5 portfolios means one of them can look good just from luck. 5 stocks doesn't prove much either.</li>
-                    <li>Some companies might be missing if they got delisted, and the government sometimes updates its numbers later.</li>
-                    <li>Anthropic (ANT) is left out since I built this with Claude.</li>
-                    <li>It's just an experiment, not investment advice.</li>
-                </ul>
+                <p class="fine">Everything before <span id="live"></span> is a backtest, after that it's live. Might be missing delisted companies. Skips Anthropic (ANT) since I used Claude to build it. Not investment advice.</p>
                 <p id="status" class="status"></p>
             </section>
         </div>

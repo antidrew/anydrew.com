@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Games - Andrew Kim</title>
+<meta name="description" content="Small browser games by Andrew Kim.">
+<link rel="stylesheet" href="../css/site.css">
+<style>
+h1 { font-size:min(27vw,46vh); font-weight:800; letter-spacing:-.07em; line-height:.8; margin:3vh 0 9vh; padding:0 2vw; text-indent:-.05em; }
+ul { list-style:none; margin:0; padding:0 0 10vh; }
+li a { display:grid; grid-template-columns:repeat(12,1fr); align-items:start; border-top:3px solid var(--ink); margin:0 2vw; padding:16px 0 30px; }
+li b { grid-column:1/6; font-size:clamp(2rem,4.4vw,4.4rem); font-weight:700; letter-spacing:-.05em; line-height:.95; }
+li span { grid-column:6/9; padding-right:1.5em; } li img { grid-column:9/13; width:100%; height:auto; display:block; }
+li a:hover { color:var(--red); border-color:var(--red); }
+@media (max-width:760px) { h1, li a { margin-left:4vw; margin-right:4vw; padding-left:0; padding-right:0; } li b, li span, li img { grid-column:1/-1; } li span { margin:8px 0 14px; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="me" href="../">Andrew Kim</a></header>
+<main><h1>Games</h1><ul>
+<li><a href="beat-congress.html"><b>Beat Congress</b><span>Would this trade have beaten the S&amp;P? Real picks from the simulator.</span><img src="congress.jpg" alt="" width="800" height="500"></a></li>
+<li><a href="dot-bird.html"><b>Dot bird</b><span>One button, 5,775 dots.</span><img src="dotbird.jpg" alt="" width="800" height="500"></a></li>
+<li><a href="split.html"><b>Split</b><span>They only shoot standing still. Bombs are coming.</span><img src="split.jpg" alt="" width="800" height="500" loading=lazy></a></li>
+<li><a href="rain.html"><b>Rain</b><span>Trapping Rain Water, but you build the walls.</span><img src="rain.jpg" alt="" width="800" height="500" loading=lazy></a></li>
+<li><a href="../projects/frappybird/"><b>Frappy Bird</b><span>The one from 2021.</span><img src="frappy.jpg" alt="" width="800" height="500" loading=lazy></a></li>
+</ul></main>
+</body>
+</html>

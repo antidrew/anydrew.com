@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rain - Andrew Kim</title><meta name="description" content="Trapping Rain Water, but you build the walls."><link rel="stylesheet" href="../css/site.css"><style>*{box-sizing:border-box}body{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+html,body{height:100%}body{background:#dfe9ee;color:#17303d;font:700 18px/1.3 Nunito,sans-serif;overflow:hidden;user-select:none}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:ns-resize}
+#h{position:fixed;left:26px;top:20px;pointer-events:none}#h b{display:block;font-size:clamp(46px,9vw,110px);line-height:.95;letter-spacing:-.04em;font-weight:900;font-variant-numeric:tabular-nums}#r{position:fixed;right:26px;top:22px;text-align:right}#r button{border:0;border-radius:12px;background:#17303d;color:#fff;font-weight:800;padding:.6em 1.1em;margin-top:.4em}
+.bk{position:fixed;z-index:5;left:26px;bottom:16px;color:#fff;padding:10px;margin:-10px;font-weight:600;font-size:16px}.bk:hover{text-decoration:underline;text-underline-offset:4px}</style></head><body><a class="bk" href="./">Games</a><canvas id="c"></canvas><div id="h"><b id="w">0</b><span id="g"></span></div><div id="r"><span id="b"></span><br><button id="n">New level</button></div>
+<script>{
+// Trapping Rain Water, except you build the walls. Water over a column = min(tallest left, tallest right) - height.
+const c=document.getElementById('c'),x=c.getContext('2d'),$=i=>document.getElementById(i),n=14,M=9;let W,H,D,h,base,left,lv=0,wa=Array(n).fill(0),dr=[],sp=[],goal,vis,won=0,t=0;
+function size(){D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D}size();addEventListener('resize',size);
+const trap=a=>{let l=0,r=a.length-1,L=0,R=0,s=0;const w=Array(a.length).fill(0);while(l<r){if(a[l]<a[r]){L=Math.max(L,a[l]);w[l]=L-a[l];s+=L-a[l++]}else{R=Math.max(R,a[r]);w[r]=R-a[r];s+=R-a[r--]}}return[s,w]};
+function best(b,k){let a=b.slice(),B=0;for(let tr=0;tr<900;tr++){let q=b.slice(),m=k;const i=Math.random()*n|0,j=Math.random()*n|0;while(m>0){const z=Math.min(q[i],q[j])<M?(q[i]<=q[j]&&q[i]<M?i:q[j]<M?j:i):Math.random()*n|0;if(q[z]<M)q[z]++;m--}for(let s=0;s<26;s++){const u=Math.random()*n|0,v=Math.random()*n|0;if(q[u]>b[u]&&q[v]<M&&u!=v){const o=trap(q)[0];q[u]--;q[v]++;if(trap(q)[0]<o){q[u]++;q[v]--}}}B=Math.max(B,trap(q)[0])}return B}
+function level(){lv++;won=0;do{base=Array.from({length:n},()=>Math.max(0,(Math.random()*5.4|0)-1));left=5+Math.min(4,lv);goal=Math.round(best(base,left)*.9)}while(trap(base)[0]>goal*.55||goal<16);h=base.slice();vis=h.slice();f.total=left}
+$('n').onclick=()=>level();
+const G=()=>{const cw=Math.min(74,(W-28)/n),u=Math.min(cw*1.02,(H*.62)/(M+1)),x0=(W-cw*n)/2,y0=H*.93;return{cw,u,x0,y0}};let dg=null;
+const col=e=>{const{cw,u,x0,y0}=G(),i=Math.floor((e.clientX-x0)/cw);return{i,v:Math.max(0,Math.min(M,Math.round((y0-e.clientY)/u)))}};
+const used=()=>h.reduce((s,v,i)=>s+v-base[i],0);
+function setc(i,v){if(i<0||i>=n)return;v=Math.max(base[i],Math.min(M,v));const free=f.total-used()+h[i]-base[i];h[i]=Math.min(v,base[i]+free)}
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);const q=col(e);dg=q.i;const o=h[q.i];if(q.v>o)setc(q.i,Math.max(q.v,o+1));else setc(q.i,q.v==o?o+1:q.v)};c.onpointermove=e=>{if(dg!=null&&e.buttons)setc(dg,col(e).v)};c.onpointerup=()=>dg=null;
+let f=function(){};f.total=0;const F=()=>{requestAnimationFrame(F);t++;const{cw,u,x0,y0}=G(),[s,w]=trap(h);x.setTransform(D,0,0,D,0,0);const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,won?'#ffe3b0':'#c9d9e2');g.addColorStop(1,'#eef4f6');x.fillStyle=g;x.fillRect(0,0,W,H);
+ if(!won||t%5==0)for(let k=0;k<(won?1:3);k++)dr.push({x:x0+Math.random()*cw*n,y:-20,v:11+Math.random()*7});
+ for(let i=0;i<n;i++){vis[i]+=(h[i]-vis[i])*.3;wa[i]+=(w[i]-wa[i])*(w[i]>wa[i]?.045:.16)}
+ x.strokeStyle='#5b93ad88';x.lineWidth=2;x.lineCap='round';dr=dr.filter(d=>{d.y+=d.v;const i=Math.min(n-1,Math.max(0,Math.floor((d.x-x0)/cw))),top=y0-(vis[i]+wa[i])*u;if(d.y>top){for(let k=0;k<2;k++)sp.push({x:d.x,y:top,vx:(Math.random()-.5)*3,vy:-Math.random()*3-1,l:1});return false}x.beginPath();x.moveTo(d.x,d.y);x.lineTo(d.x,d.y-15);x.stroke();return true});
+ // water surface
+ for(let i=0;i<n;i++)if(wa[i]>.04){const X=x0+i*cw,Y=y0-(vis[i]+wa[i])*u;x.fillStyle='#2f8fbf';x.beginPath();x.moveTo(X-.5,y0-vis[i]*u);x.lineTo(X-.5,Y+Math.sin(t/14+i)*2);x.quadraticCurveTo(X+cw/2,Y+Math.sin(t/14+i+.5)*2,X+cw+.5,Y+Math.sin(t/14+i+1)*2);x.lineTo(X+cw+.5,y0-vis[i]*u);x.fill();x.fillStyle='#8fd0ec';x.fillRect(X,Y+Math.sin(t/14+i+.5)*2,cw+.5,3)}
+ for(let i=0;i<n;i++){const X=x0+i*cw,b=base[i]*u,a=vis[i]*u;x.fillStyle='#e0683c';if(a>b)x.fillRect(X+1.5,y0-a,cw-3,a-b+1);for(let k=Math.ceil(base[i]);k<vis[i]-.5;k++){x.fillStyle='#fff3';x.fillRect(X+1.5,y0-k*u-1,cw-3,2)}x.fillStyle='#17303d';x.fillRect(X+1.5,y0-b,cw-3,b)}x.fillStyle='#17303d';x.fillRect(0,y0,W,H);
+ sp=sp.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.3;p.l-=.07;x.fillStyle='rgba(47,143,191,'+Math.max(0,p.l)+')';x.fillRect(p.x,p.y,2.5,2.5);return p.l>0});
+ if(!won&&s>=goal){won=t;for(let k=0;k<90;k++)sp.push({x:x0+Math.random()*cw*n,y:y0-Math.random()*H*.5,vx:(Math.random()-.5)*9,vy:-Math.random()*9,l:2.2})}
+ const k=f.total-used();$('w').textContent=s;$('g').textContent=won?'Got it.':'Trap '+goal;$('b').textContent=k+' block'+(k==1?'':'s')+' left';x.fillStyle='#fff';x.font='700 16px Nunito';x.textAlign='center';x.fillText(won?'':t<900?'Drag the columns up and down':'',W/2+(W<600?44:0),y0+(H-y0)*.62)};
+level();F();
+}</script></body></html>

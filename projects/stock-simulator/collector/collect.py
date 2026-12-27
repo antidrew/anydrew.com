@@ -107,7 +107,7 @@ def insider_signals(rows):
 def insider_signal(t, name, public, n, k, share):
     money = f"${k/1000:.1f} million" if k >= 1000 else f"${k:,}k"
     return dict(id=f"insiders-{t}-{public}", src="insiders", t=t, name=tidy(name), public=public, share=share,
-                why=f"{n} insiders bought {money} worth within 2 weeks. The biggest buyer was {share}% of that.")
+                why=f"{n} insiders bought {money} total. {share}% of it was one person.")
 
 
 def tidy(n):
@@ -162,7 +162,7 @@ def congress_signals(buys):
 def congress_signal(t, name, public, who):
     listed = " and ".join(who) if len(who) == 2 else f"{who[0]}, {who[1]} and {len(who)-2} more"
     return dict(id=f"congress-{t}-{public}", src="congress", t=t, name=name, public=public,
-                why=f"{len(who)} House members bought it: {listed}.")
+                why=f"Bought by {listed}.")
 
 
 def collect_congress(today, state):
@@ -213,10 +213,10 @@ def top_growth(now, before, floor, n=5):
 
 
 def growth_signal(src, t, name, public, period, now, before, growth):
-    what = "Lobbying spending" if src == "lobbying" else "New government contract money"
+    what = "Lobbying" if src == "lobbying" else "Contracts"
     unit = lambda v: f"${v/1e9:.1f} billion" if v >= 1e9 else f"${v/1e6:.1f} million"
     return dict(id=f"{src}-{t}-{period}", src=src, t=t, name=name, public=public,
-                why=f"{what} went up {growth*100:.0f}% vs last year, {unit(before)} to {unit(now)} ({period}).")
+                why=f"{what} up {growth*100:.0f}% from last year, {unit(before)} to {unit(now)} ({period}).")
 
 
 def collect_lobbying(today, state):
