@@ -68,6 +68,12 @@ body {
     color: var(--color-accent);
 }
 
+.project-summary {
+    margin: 0.35rem 0 0;
+    color: #9a9a9a;
+    font-size: 0.78rem;
+}
+
 
 .sidenav a {
     display: block;
