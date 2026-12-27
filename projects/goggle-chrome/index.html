@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Goggle Chrome - Andrew Kim</title>
-<meta name="description" content="A web browser in 350 lines of Python, taken apart so you can poke at each piece.">
+<meta name="description" content="A web browser in 350 lines of Python, with each part explained.">
 <meta property="og:title" content="A web browser in 350 lines of Python"><meta property="og:url" content="https://anydrew.com/projects/goggle-chrome/">
 <link rel="stylesheet" href="../../css/site.css"><link rel="stylesheet" href="../../css/story.css">
 <style>
@@ -31,22 +31,22 @@ pre { background:#111; color:#f5f5f3; padding:18px 20px; margin:26px 0 0; overfl
 
 <div id="app"><textarea id="html" spellcheck="false" aria-label="HTML"></textarea><div><div class="bar" id="pages"></div><canvas id="page" tabindex="0" role="img" aria-label="The page, drawn by Goggle Chrome"></canvas></div></div>
 
-<section><div class="x"><h2>It starts with a string</h2><p>Everything the browser knows comes from cutting the address into pieces.</p><p>No port in the address? 443 for https, 80 for http.</p></div>
+<section><div class="x"><h2>Parsing the URL</h2><p>The address gets split into four parts.</p><p>No port in the address? 443 for https, 80 for http.</p></div>
 <div class="v"><input type="text" id="url" value="https://browser.engineering/layout.html" aria-label="Web address" autocapitalize="off" autocorrect="off" spellcheck="false"><div id="parts"></div><pre id="req" aria-label="The request"></pre><p class="q">That's the whole request. Text, sent down a socket.</p></div></section>
 
-<section><div class="x"><h2>Three round trips before you see a word</h2><p>Connect, agree on encryption, then ask for the page. Each one has to go there and back.</p><p>Light in fiber does about 200 km per millisecond, and no code can beat that.</p><p>Real browsers keep the connection open for the next file. Mine hangs up and starts over.</p></div>
+<section><div class="x"><h2>Connecting to the server</h2><p>It takes three round trips: connect, set up encryption, then ask for the page.</p><p>Light in fiber does about 200 km per millisecond, so distance sets the minimum.</p><p>Real browsers keep the connection open for the next file. Mine hangs up and starts over.</p></div>
 <div class="v"><div class="row"><span class="big" id="ms"></span><span id="city"></span></div><input type="range" id="km" min="0" max="18000" step="100" value="8700" aria-label="Distance to the server"><canvas id="trips" role="img" aria-label="Three round trips between you and the server"></canvas></div></section>
 
-<section><div class="x"><h2>Then the text turns into a tree</h2><p>It reads one character at a time and keeps a pile of tags that aren't closed yet. A closing tag takes the top one off the pile.</p><p>Red tags weren't in the HTML. People leave out <code>&lt;html&gt;</code> and <code>&lt;body&gt;</code> all the time, so the browser adds them.</p></div>
+<section><div class="x"><h2>Parsing the HTML</h2><p>It reads one character at a time and keeps a pile of tags that aren't closed yet. A closing tag takes the top one off the pile.</p><p>Red tags weren't in the HTML. People leave out <code>&lt;html&gt;</code> and <code>&lt;body&gt;</code> all the time, so the browser adds them.</p></div>
 <div class="v"><div class="row"><button id="play">Play</button></div><div style="margin-top:12px"><input type="range" id="ch" min="0" value="0" aria-label="Characters read"></div><div id="src" class="mono"></div><div id="stack" class="mono"></div><div id="tree" class="tree"></div></div></section>
 
-<section><div class="x"><h2>Every word gets measured</h2><p>Does it fit on this line? If not, start a new one. That's all line wrapping is.</p><p>Big and small words share a red line at the bottom, so the tallest one decides how tall the line gets.</p></div>
+<section><div class="x"><h2>Layout</h2><p>Does it fit on this line? If not, start a new one. That's line wrapping.</p><p>Big and small words share a red line at the bottom, so the tallest one decides how tall the line gets.</p></div>
 <div class="v"><input type="range" id="w" min="180" max="800" value="560" aria-label="Page width"><canvas id="lay" role="img" aria-label="Each word in its box"></canvas></div></section>
 
-<section><div class="x"><h2>Most of the page never gets drawn</h2><p>Drag the page. Only the words inside the window get painted. Everything else is just a list of positions.</p></div>
+<section><div class="x"><h2>Drawing</h2><p>Drag the page. Only the words inside the window get painted. Everything else is just a list of positions.</p></div>
 <div class="v" id="cullw"><canvas id="cull" role="img" aria-label="A long page with a small window on it"></canvas><div><span class="big" id="drawn"></span><p id="total" class="q"></p></div></div></section>
 
-<section><div class="x"><h2>What it gets wrong</h2><p>No CSS, no images, no JavaScript, and you can't click links. These ones are actual bugs.</p></div>
+<section><div class="x"><h2>Known bugs</h2><p>No CSS, no images, no JavaScript, and you can't click links. These are actual bugs.</p></div>
 <div class="v bugs" id="bugs"></div></section>
 
 <footer><a href="https://browser.engineering/">I followed Web Browser Engineering</a><a href="https://github.com/antidrew/GoggleChrome">Python code</a><a href="../obvious-in-hindsight/">Next: Obvious in Hindsight</a></footer>

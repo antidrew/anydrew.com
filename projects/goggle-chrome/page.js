@@ -20,7 +20,7 @@ const PAGES = {
 const BUGS = [
   ['It closes the wrong tag', "It never checks the name. Any closing tag closes whatever's on top.", `<b>bold <i>both</b> this should be italic, but it isn't</i> and this is normal`],
   ['Styles show up as text', "It can't read CSS, so it prints it. The page title too.", `<title>My page</title><style>p { color: red; }</style><p>The actual page.</p>`],
-  ['You can scroll into nothing', 'Nobody told it where the top is. Press Up a few times.', `<p>Scroll up from here.</p>`],
+  ['You can scroll past the top', "There's no limit on scrolling up. Press Up a few times.", `<p>Scroll up from here.</p>`],
   ['&amp;amp; stays &amp;amp;', "Pages write some characters as codes. It doesn't know any of them.", `Tom &amp; Jerry &lt;3`],
 ];
 

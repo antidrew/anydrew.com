@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Obvious in Hindsight - Andrew Kim</title>
-<meta name="description" content="50 words did more for a coding AI than every upgrade I tried. Guess the results before you see them.">
-<meta property="og:title" content="50 words did more for a coding AI than every upgrade I tried"><meta property="og:url" content="https://anydrew.com/projects/obvious-in-hindsight/">
+<meta name="description" content="Why a small coding AI fails at hard bugs, with the results from 5,775 attempts.">
+<meta property="og:title" content="Why a small coding AI fails at hard bugs"><meta property="og:url" content="https://anydrew.com/projects/obvious-in-hindsight/">
 <link rel="stylesheet" href="../../css/site.css"><link rel="stylesheet" href="../../css/story.css">
 <style>
 .h { display:grid; grid-template-columns:minmax(0,1fr) 4.2em; gap:0 16px; align-items:end; padding:12px 0 14px; border-bottom:1px solid var(--line); } .h label { font-weight:600; } .h output { text-align:right; font-size:1.7rem; font-weight:700; letter-spacing:-.04em; font-variant-numeric:tabular-nums; line-height:1; } .h .t { grid-column:1/-1; position:relative; }
@@ -23,21 +23,21 @@
 <header class="top"><a class="me" href="../../">Andrew Kim</a></header>
 <main class="story">
 <h1>Obvious in Hindsight</h1>
-<p class="head">50 words did more for a coding AI than every upgrade I tried.</p>
+<p class="head">Why a small coding AI fails at hard bugs.</p>
 
-<section><div class="x"><h2>Guess first</h2><p>I gave a small AI (Gemma, 31B) 32 real bugs it almost never fixes. Then I gave it one hint at a time.</p><p>How many <em>more</em> does it fix with each hint?</p></div>
+<section><div class="x"><h2>Which hint helps most?</h2><p>I gave a small AI (Gemma, 31B) 32 real bugs it almost never fixes. Then I gave it one hint at a time.</p><p>How many <em>more</em> does it fix with each hint?</p></div>
 <div class="v"><div id="g"></div><p id="key" class="q">Black line is your guess.</p><p id="res" aria-live="polite"></p><button id="chk" class="go">Show me</button></div></section>
 
-<section><div class="x"><h2>It found the right spot. It wrote the wrong fix.</h2><p>Without the location it touched every spot that needed changing 35% of the time. With it, 73%.</p><p>That got it one more bug.</p></div>
+<section><div class="x"><h2>Knowing the location barely helps</h2><p>Without the location it touched every spot that needed changing 35% of the time. With it, 73%.</p><p>It only fixed one more bug.</p></div>
 <div class="v two"><div><span class="big">35% → 73%</span><p>edited every right place</p></div><div><span class="big" style="color:var(--red)">+1</span><p>bug fixed, out of 32</p></div></div></section>
 
-<section><div class="x"><h2>Same AI, same bugs, different score</h2><p>I ran the same AI on the same 64 bugs six times and changed nothing. Red boxes flipped since the last run.</p><p id="luck"></p><p>So if an upgrade gets you two more, that's probably nothing. I tried 15 of them and none beat the noise.</p></div>
+<section><div class="x"><h2>Results change between runs</h2><p>I ran the same AI on the same 64 bugs six times and changed nothing. Red boxes flipped since the last run.</p><p id="luck"></p><p>So if an upgrade gets you two more, that's probably nothing. I tried 15 of them and none beat the noise.</p></div>
 <div class="v"><div class="row"><span class="big" id="score"></span><button id="again">Run it again</button><span id="which" class="q"></span></div><div id="runs" role="img" aria-label="64 bugs, dark means fixed"></div></div></section>
 
-<section><div class="x"><h2>What the tests wanted, and who saw it coming</h2><p>Hidden tests decide if a fix counts. These are all 236 things they checked on the 62 hardest bugs.</p><p>Two AIs read only the bug report and guessed what the tests would check. Filled means they guessed it.</p><p>Look at the second group. It all seems obvious once you read it.</p></div>
+<section><div class="x"><h2>What the hidden tests checked</h2><p>Hidden tests decide if a fix counts. These are all 236 things they checked on the 62 hardest bugs.</p><p>Two AIs read only the bug report and guessed what the tests would check. Filled means they guessed it.</p><p>The second group is the interesting one. It looks obvious after you read it, but both AIs missed a lot of it.</p></div>
 <div class="v"><div class="row" id="who"><button data-w="1" aria-pressed="true">Claude</button><button data-w="2" aria-pressed="false">Gemma</button></div><div id="reqs"></div><div id="say" aria-live="polite"></div></div></section>
 
-<section><div class="x"><h2>So write the 50 words</h2><p>Say what should happen, not just what broke. If you don't, the AI picks something reasonable and it's wrong.</p><p class="q">The winning 50 words came from an AI that had seen the tests. I haven't tried it with words from real people yet.</p></div>
+<section><div class="x"><h2>Write what should happen</h2><p>Say what should happen, not just what broke. If you don't, the AI picks something reasonable and it's wrong.</p><p class="q">The winning 50 words came from an AI that had seen the tests. I haven't tried it with words from real people yet.</p></div>
 <div class="v" id="f"><label for="f1">When does it happen?</label><textarea id="f1" placeholder="When FORCE_COLOR is set and the output isn't a terminal"></textarea><label for="f2">What should happen?</label><textarea id="f2" placeholder="Print in color anyway"></textarea><label for="f3">What about the weird case?</label><textarea id="f3" placeholder="If FORCE_COLOR is empty, act like it isn't there"></textarea><div class="row"><button id="cp" class="go">Copy</button><span id="cnt"></span></div></div></section>
 
 <footer><a href="https://github.com/antidrew/obvious-in-hindsight/blob/main/paper/writeup.md">Read the paper</a><a href="https://github.com/antidrew/obvious-in-hindsight">Code and all 5,775 attempts</a><a href="../goggle-chrome/">Next: Goggle Chrome</a></footer>
