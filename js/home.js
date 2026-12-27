@@ -18,7 +18,5 @@ const stop=()=>{clearTimeout(timer);timer=0};
 links.forEach(a=>{a.onpointerenter=a.onfocus=()=>{stop();go(a.dataset.id)}});
 // one lap through the projects on its own, then it sits still
 const ids=links.map(a=>a.dataset.id);if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const lap=k=>{timer=setTimeout(()=>{go(ids[k%ids.length]);if(k<ids.length)lap(k+1)},k==1?4200:3000)};lap(1)}
-const g=document.getElementById('g');for(let i=0;i<96;i++)g.append(document.createElement('i'));
-const gb=document.getElementById('gb');gb.onclick=()=>{gb.textContent=document.body.classList.toggle('grid')?'Hide grid':'Show grid'};
 addEventListener('resize',()=>go(cur));document.fonts.ready.then(()=>go(cur));go('stocks');
 }
