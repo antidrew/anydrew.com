@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obvious in Hindsight - Andrew Kim</title>
+<meta name="description" content="50 words did more for a coding AI than every upgrade I tried. Guess the results before you see them.">
+<meta property="og:title" content="50 words did more for a coding AI than every upgrade I tried"><meta property="og:url" content="https://anydrew.com/projects/obvious-in-hindsight/">
+<link rel="stylesheet" href="../../css/site.css"><link rel="stylesheet" href="../../css/story.css">
+<style>
+.h { display:grid; grid-template-columns:minmax(0,1fr) 4.2em; gap:0 16px; align-items:end; padding:12px 0 14px; border-bottom:1px solid var(--line); } .h label { font-weight:600; } .h output { text-align:right; font-size:1.7rem; font-weight:700; letter-spacing:-.04em; font-variant-numeric:tabular-nums; line-height:1; } .h .t { grid-column:1/-1; position:relative; }
+.h .bar { position:relative; height:22px; background:#e7e7e2; margin-top:8px; } .h .bar i { position:absolute; left:0; top:0; bottom:0; background:var(--ink); width:0; transition:width .9s cubic-bezier(.2,.8,.2,1); } .h .bar.best i { background:var(--red); } .h .bar b { position:absolute; top:-5px; bottom:-5px; width:3px; background:var(--ink); outline:2px solid var(--bg); }
+#key { display:none; margin:12px 0 0; } #res { margin:22px 0 0; min-height:3.4em; font-size:1.25rem; font-weight:600; letter-spacing:-.02em; line-height:1.3; max-width:28em; } #chk { margin-top:14px; }
+#runs { display:grid; grid-template-columns:repeat(16,1fr); gap:5px; margin-top:18px; } #runs i { aspect-ratio:1; background:#dededa; transition:background .25s; } #runs i.on { background:var(--ink); } #runs i.flip { box-shadow:inset 0 0 0 4px var(--red); }
+#reqs { margin-top:20px; display:grid; gap:18px; } #reqs h3 { font-size:1rem; font-weight:600; margin:0 0 8px; display:flex; justify-content:space-between; gap:12px; } #reqs h3 span { font-variant-numeric:tabular-nums; } .d { display:flex; flex-wrap:wrap; gap:4px; } .d button { min-height:0; padding:0; width:21px; height:21px; border:2px solid var(--ink); background:none; transition:background .3s; } .d button.y { background:var(--ink); } .d button.p { background:linear-gradient(135deg,var(--ink) 50%,transparent 50%); } .d button:hover, .d button.on { border-color:var(--red); outline:2px solid var(--red); background:none; } .d button.y.on, .d button.y:hover { background:var(--ink); }
+#say { border:2px solid var(--ink); background:#fff; padding:16px 18px; margin-top:20px; min-height:7em; } #say p { margin:0; } #say p+p { margin-top:6px; color:var(--soft); }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:20px; } .two p { margin:.5em 0 0; }
+#f label { display:block; font-weight:600; margin:0 0 6px; } #f textarea { margin-bottom:16px; min-height:64px; font-family:inherit; } #cnt.over { color:var(--red); }
+@media (max-width:860px) { #runs { grid-template-columns:repeat(8,1fr); max-width:420px; } .d button { width:26px; height:26px; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="me" href="../../">Andrew Kim</a></header>
+<main class="story">
+<h1>Obvious in Hindsight</h1>
+<p class="head">50 words did more for a coding AI than every upgrade I tried.</p>
+
+<section><div class="x"><h2>Guess first</h2><p>I gave a small AI (Gemma, 31B) 32 real bugs it almost never fixes. Then I gave it one hint at a time.</p><p>How many <em>more</em> does it fix with each hint?</p></div>
+<div class="v"><div id="g"></div><p id="key" class="q">Black line is your guess.</p><p id="res" aria-live="polite"></p><button id="chk" class="go">Show me</button></div></section>
+
+<section><div class="x"><h2>It found the right spot. It wrote the wrong fix.</h2><p>Without the location it touched every spot that needed changing 35% of the time. With it, 73%.</p><p>That got it one more bug.</p></div>
+<div class="v two"><div><span class="big">35% → 73%</span><p>edited every right place</p></div><div><span class="big" style="color:var(--red)">+1</span><p>bug fixed, out of 32</p></div></div></section>
+
+<section><div class="x"><h2>Same AI, same bugs, different score</h2><p>I ran the same AI on the same 64 bugs six times and changed nothing. Red boxes flipped since the last run.</p><p id="luck"></p><p>So if an upgrade gets you two more, that's probably nothing. I tried 15 of them and none beat the noise.</p></div>
+<div class="v"><div class="row"><span class="big" id="score"></span><button id="again">Run it again</button><span id="which" class="q"></span></div><div id="runs" role="img" aria-label="64 bugs, dark means fixed"></div></div></section>
+
+<section><div class="x"><h2>What the tests wanted, and who saw it coming</h2><p>Hidden tests decide if a fix counts. These are all 236 things they checked on the 62 hardest bugs.</p><p>Two AIs read only the bug report and guessed what the tests would check. Filled means they guessed it.</p><p>Look at the second group. It all seems obvious once you read it.</p></div>
+<div class="v"><div class="row" id="who"><button data-w="1" aria-pressed="true">Claude</button><button data-w="2" aria-pressed="false">Gemma</button></div><div id="reqs"></div><div id="say" aria-live="polite"></div></div></section>
+
+<section><div class="x"><h2>So write the 50 words</h2><p>Say what should happen, not just what broke. If you don't, the AI picks something reasonable and it's wrong.</p><p class="q">The winning 50 words came from an AI that had seen the tests. I haven't tried it with words from real people yet.</p></div>
+<div class="v" id="f"><label for="f1">When does it happen?</label><textarea id="f1" placeholder="When FORCE_COLOR is set and the output isn't a terminal"></textarea><label for="f2">What should happen?</label><textarea id="f2" placeholder="Print in color anyway"></textarea><label for="f3">What about the weird case?</label><textarea id="f3" placeholder="If FORCE_COLOR is empty, act like it isn't there"></textarea><div class="row"><button id="cp" class="go">Copy</button><span id="cnt"></span></div></div></section>
+
+<footer><a href="https://github.com/antidrew/obvious-in-hindsight/blob/main/paper/writeup.md">Read the paper</a><a href="https://github.com/antidrew/obvious-in-hindsight">Code and all 5,775 attempts</a><a href="../goggle-chrome/">Next: Goggle Chrome</a></footer>
+</main>
+<script src="data.js"></script><script src="page.js"></script>
+</body>
+</html>

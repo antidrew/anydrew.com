@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goggle Chrome - Andrew Kim</title>
+<meta name="description" content="A web browser in 350 lines of Python, taken apart so you can poke at each piece.">
+<meta property="og:title" content="A web browser in 350 lines of Python"><meta property="og:url" content="https://anydrew.com/projects/goggle-chrome/">
+<link rel="stylesheet" href="../../css/site.css"><link rel="stylesheet" href="../../css/story.css">
+<style>
+#app { display:grid; grid-template-columns:5fr 8fr; border:3px solid var(--ink); margin-bottom:9vh; background:#fff; }
+#app textarea { border:0; border-right:3px solid var(--ink); height:100%; min-height:470px; resize:none; background:#111; color:#f5f5f3; font-size:.94rem; }
+.bar { display:flex; border-bottom:3px solid var(--ink); } .bar button { border:0; border-right:3px solid var(--ink); min-height:46px; white-space:nowrap; } .bar span { flex:1; }
+#page { display:block; width:100%; height:420px; touch-action:pan-y; outline-offset:-3px; }
+#parts { display:flex; flex-wrap:wrap; gap:14px; margin:22px 0 0; font-size:clamp(1.2rem,2.3vw,2rem); font-weight:700; letter-spacing:-.03em; } #parts span { border-top:6px solid var(--ink); padding-top:8px; overflow-wrap:anywhere; } #parts span:nth-child(even) { border-color:var(--red); color:var(--red); } #parts small { display:block; font-size:.95rem; font-weight:500; letter-spacing:0; color:var(--soft); }
+pre { background:#111; color:#f5f5f3; padding:18px 20px; margin:26px 0 0; overflow-x:auto; line-height:1.7; } pre i { font-style:normal; color:#8a8a86; }
+#trips { width:100%; height:430px; display:block; margin-top:8px; }
+#src { font-size:1.02rem; line-height:1.75; white-space:pre-wrap; overflow-wrap:anywhere; margin:18px 0; color:#aaaaa5; } #src b { color:var(--ink); font-weight:500; } #src u { background:var(--red); color:#fff; text-decoration:none; }
+#stack { display:flex; flex-wrap:wrap; gap:4px; min-height:40px; } #stack span { background:var(--ink); color:#fff; padding:7px 12px; }
+.tree { margin:14px 0 0; font:500 .95rem/1.7 ui-monospace, Menlo, Consolas, monospace; } .tree div { padding-left:1.5em; border-left:2px solid var(--line); } .tree>div { padding-left:0; border:0; } .tree em { font-style:normal; color:var(--soft); } .tree .auto { color:var(--red); }
+#lay, #cull { width:100%; display:block; border:3px solid var(--ink); background:#fff; } #lay { height:360px; margin-top:12px; } #cullw { display:grid; grid-template-columns:150px 1fr; gap:26px; align-items:start; } #cull { height:430px; cursor:ns-resize; touch-action:none; }
+.bugs { display:grid; grid-template-columns:1fr 1fr; gap:30px 20px; } .bugs h3 { font-size:1.3rem; letter-spacing:-.03em; margin:0 0 6px; line-height:1.15; } .bugs p { margin:0 0 12px; max-width:26em; } .bugs button { margin-top:2px; }
+@media (max-width:860px) { #app { grid-template-columns:1fr; } #app textarea { min-height:190px; border-right:0; border-bottom:3px solid var(--ink); } .bugs { grid-template-columns:1fr; } #cullw { grid-template-columns:90px 1fr; gap:16px; } .bar { overflow-x:auto; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="me" href="../../">Andrew Kim</a></header>
+<main class="story">
+<h1>Goggle Chrome</h1>
+<p class="head">A web browser in 350 lines of Python. Edit the HTML and it draws the page.</p>
+
+<div id="app"><textarea id="html" spellcheck="false" aria-label="HTML"></textarea><div><div class="bar" id="pages"></div><canvas id="page" tabindex="0" role="img" aria-label="The page, drawn by Goggle Chrome"></canvas></div></div>
+
+<section><div class="x"><h2>It starts with a string</h2><p>Everything the browser knows comes from cutting the address into pieces.</p><p>No port in the address? 443 for https, 80 for http.</p></div>
+<div class="v"><input type="text" id="url" value="https://browser.engineering/layout.html" aria-label="Web address" autocapitalize="off" autocorrect="off" spellcheck="false"><div id="parts"></div><pre id="req" aria-label="The request"></pre><p class="q">That's the whole request. Text, sent down a socket.</p></div></section>
+
+<section><div class="x"><h2>Three round trips before you see a word</h2><p>Connect, agree on encryption, then ask for the page. Each one has to go there and back.</p><p>Light in fiber does about 200 km per millisecond, and no code can beat that.</p><p>Real browsers keep the connection open for the next file. Mine hangs up and starts over.</p></div>
+<div class="v"><div class="row"><span class="big" id="ms"></span><span id="city"></span></div><input type="range" id="km" min="0" max="18000" step="100" value="8700" aria-label="Distance to the server"><canvas id="trips" role="img" aria-label="Three round trips between you and the server"></canvas></div></section>
+
+<section><div class="x"><h2>Then the text turns into a tree</h2><p>It reads one character at a time and keeps a pile of tags that aren't closed yet. A closing tag takes the top one off the pile.</p><p>Red tags weren't in the HTML. People leave out <code>&lt;html&gt;</code> and <code>&lt;body&gt;</code> all the time, so the browser adds them.</p></div>
+<div class="v"><div class="row"><button id="play">Play</button></div><div style="margin-top:12px"><input type="range" id="ch" min="0" value="0" aria-label="Characters read"></div><div id="src" class="mono"></div><div id="stack" class="mono"></div><div id="tree" class="tree"></div></div></section>
+
+<section><div class="x"><h2>Every word gets measured</h2><p>Does it fit on this line? If not, start a new one. That's all line wrapping is.</p><p>Big and small words share a red line at the bottom, so the tallest one decides how tall the line gets.</p></div>
+<div class="v"><input type="range" id="w" min="180" max="800" value="560" aria-label="Page width"><canvas id="lay" role="img" aria-label="Each word in its box"></canvas></div></section>
+
+<section><div class="x"><h2>Most of the page never gets drawn</h2><p>Drag the page. Only the words inside the window get painted. Everything else is just a list of positions.</p></div>
+<div class="v" id="cullw"><canvas id="cull" role="img" aria-label="A long page with a small window on it"></canvas><div><span class="big" id="drawn"></span><p id="total" class="q"></p></div></div></section>
+
+<section><div class="x"><h2>What it gets wrong</h2><p>No CSS, no images, no JavaScript, and you can't click links. These ones are actual bugs.</p></div>
+<div class="v bugs" id="bugs"></div></section>
+
+<footer><a href="https://browser.engineering/">I followed Web Browser Engineering</a><a href="https://github.com/antidrew/GoggleChrome">Python code</a><a href="../obvious-in-hindsight/">Next: Obvious in Hindsight</a></footer>
+</main>
+<script src="engine.js"></script><script src="page.js"></script>
+</body>
+</html>

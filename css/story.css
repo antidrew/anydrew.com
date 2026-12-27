@@ -1,0 +1,15 @@
+/* Long project pages: Goggle Chrome, Obvious in Hindsight */
+.story { padding:0 2vw 12vh; }
+.story h1 { font-size:clamp(3rem,10.4vw,10rem); font-weight:800; letter-spacing:-.065em; line-height:.86; margin:5vh 0 0 -.04em; }
+.story .head { font-size:clamp(1.5rem,2.9vw,2.7rem); line-height:1.12; letter-spacing:-.035em; font-weight:600; max-width:22em; margin:4vh 0 7vh; text-wrap:balance; }
+.story section { border-top:3px solid var(--ink); padding:18px 0 9vh; display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:20px; }
+.story h2 { grid-column:1/5; font-size:clamp(1.7rem,2.9vw,2.9rem); font-weight:700; letter-spacing:-.045em; line-height:1; margin:0; text-wrap:balance; }
+.story .x { grid-column:1/5; align-self:start; } .story .x h2 { margin-bottom:.7em; } .story .x p { margin:0 0 1em; max-width:25em; } .story .v { grid-column:5/13; min-width:0; }
+.story .wide { grid-column:1/13; }
+.story .q { color:var(--soft); } .story code, .story pre, .mono { font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size:.88em; font-weight:500; }
+.story button { font:600 1rem/1 Inter, sans-serif; color:var(--ink); background:none; border:2px solid var(--ink); padding:.8em 1.1em; min-height:44px; cursor:pointer; } .story button:hover, .story button[aria-pressed=true] { background:var(--ink); color:var(--bg); } .story button.go { background:var(--red); border-color:var(--red); color:#fff; } .story button.go:hover { background:var(--ink); border-color:var(--ink); } .story button:disabled { opacity:.35; cursor:default; }
+.story input[type=range] { width:100%; accent-color:var(--red); height:34px; margin:0; display:block; }
+.story input[type=text], .story textarea { font:500 1rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color:var(--ink); background:#fff; border:2px solid var(--ink); border-radius:0; padding:12px 14px; width:100%; display:block; resize:vertical; }
+.row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; } .big { font-size:clamp(2.4rem,5vw,4.6rem); font-weight:800; letter-spacing:-.05em; line-height:1; font-variant-numeric:tabular-nums; }
+.story footer { border-top:3px solid var(--ink); padding-top:18px; display:flex; flex-wrap:wrap; gap:10px 28px; } .story footer a { text-decoration:underline; text-underline-offset:4px; padding:.4em 0; } .story footer a:hover { color:var(--red); }
+@media (max-width:860px) { .story { padding-inline:4vw; } .story section { display:block; } .story .v { margin-top:22px; } }
