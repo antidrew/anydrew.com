@@ -6,7 +6,7 @@ are never edited or removed, so the git history is an honest record of each pick
 Each source runs on its own: if one fails, its error is saved and the rest carry on.
 """
 import datetime as dt, io, json, re, sys, time, traceback, urllib.parse, urllib.request, zipfile
-import html as htmllib
+from html.parser import HTMLParser
 from collections import defaultdict
 from pathlib import Path
 
@@ -34,16 +34,45 @@ def get(url, data=None, tries=3, ua=UA):
 
 
 # ---------- insider buying ----------
+class Table(HTMLParser):
+    """Cell text of the first table with class "tinytable". A real parser, because the
+    links hold HTML inside their attributes, which breaks simple tag stripping."""
+    def __init__(self):
+        super().__init__()
+        self.on, self.rows, self.cell = False, [], None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "table" and "tinytable" in (dict(attrs).get("class") or "").split():
+            self.on = True
+        elif self.on and tag == "tr":
+            self.rows.append([])
+        elif self.on and tag == "td" and self.rows:
+            self.rows[-1].append("")
+            self.cell = True
+
+    def handle_endtag(self, tag):
+        if tag == "table":
+            self.on = False
+        elif tag == "td":
+            self.cell = None
+
+    def handle_data(self, data):
+        if self.on and self.cell and self.rows[-1]:
+            self.rows[-1][-1] += data
+
+
 def parse_openinsider(page):
-    body = re.search(r'<table[^>]*class="tinytable".*?<tbody>(.*?)</tbody>', page, re.S)
-    if not body:
-        raise ValueError("insider table not found")
+    table = Table()
+    table.feed(page)
     num = lambda s: float(re.sub(r"[^0-9.\-]", "", s) or 0)
     rows = []
-    for tr in re.findall(r"<tr.*?</tr>", body.group(1), re.S):
-        c = [htmllib.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.findall(r"<td.*?</td>", tr, re.S)]
-        if len(c) >= 13:
+    for c in ([x.strip() for x in r] for r in table.rows):
+        if len(c) >= 13 and re.fullmatch(r"\d{4}-\d\d-\d\d \d\d:\d\d:\d\d", c[1]):
+            if not re.fullmatch(r"[A-Z][A-Z0-9.\-]{0,9}", c[3]):
+                continue                                    # no usable ticker
             rows.append(dict(filed=c[1], trade=c[2][:10], t=c[3], name=c[4], who=c[5], px=num(c[8]), val=num(c[12])))
+    if len(rows) < 5:
+        raise ValueError("insider table could not be read")
     return rows
 
 
@@ -282,8 +311,9 @@ def merge(existing, new, stamp):
             continue
         if any(e["src"] == s["src"] and e["t"] == s["t"] and abs((D(s["public"]) - D(e["public"])).days) < COOLDOWN for e in existing):
             continue
+        if (D(stamp[:10]) - D(s["public"])).days > 10:
+            continue                                        # found too late to act on: never backdate a pick
         s["recorded"] = stamp
-        s["public"] = max(s["public"], stamp[:10]) if s["public"] < (D(stamp[:10]) - dt.timedelta(days=5)).isoformat() else s["public"]
         existing.append(s); added.append(s)
     return added
 
