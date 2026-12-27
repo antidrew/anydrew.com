@@ -1,0 +1,31 @@
+name: Update stock simulator
+on:
+  schedule:
+    - cron: "41 3 * * 2-6"   # Monday to Friday evening in the US, after the day's filings
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: stock-simulator
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pypdf==5.*
+      - run: node --test projects/stock-simulator/tests/sim.test.js
+      - run: python projects/stock-simulator/collector/test_collect.py
+      - run: python projects/stock-simulator/collector/collect.py
+      - name: Save results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects/stock-simulator/data
+          git diff --cached --quiet || (git commit -m "Update stock simulator data" && git pull --rebase && git push)
+      - name: Ask GitHub Pages to rebuild
+        continue-on-error: true
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds
+        env: { GH_TOKEN: "${{ github.token }}" }

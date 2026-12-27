@@ -1,0 +1,1082 @@
+{
+ "updated": "2026-12-27T08:45Z",
+ "liveFrom": "2026-12-28",
+ "status": {
+  "insiders": {
+   "ok": true,
+   "checked": "2026-12-27T08:45Z"
+  },
+  "congress": {
+   "ok": true,
+   "checked": "2026-12-27T08:45Z"
+  },
+  "lobbying": {
+   "ok": true,
+   "checked": "2026-12-27T08:45Z"
+  },
+  "contracts": {
+   "ok": true,
+   "checked": "2026-12-27T08:45Z"
+  },
+  "prices": {
+   "ok": true,
+   "checked": "2026-12-27T08:45Z"
+  }
+ },
+ "signals": [
+  {
+   "id": "contracts-BA-Q2 2026",
+   "src": "contracts",
+   "t": "BA",
+   "name": "Boeing",
+   "public": "2026-09-30",
+   "why": "New government contract money went up 186% vs last year, $3.3 billion to $9.3 billion (Q2 2026).",
+   "recorded": "replay"
+  },
+  {
+   "id": "contracts-GD-Q2 2026",
+   "src": "contracts",
+   "t": "GD",
+   "name": "General Dynamics",
+   "public": "2026-09-30",
+   "why": "New government contract money went up 280% vs last year, $3.1 billion to $11.6 billion (Q2 2026).",
+   "recorded": "replay"
+  },
+  {
+   "id": "contracts-PLTR-Q2 2026",
+   "src": "contracts",
+   "t": "PLTR",
+   "name": "Palantir",
+   "public": "2026-09-30",
+   "why": "New government contract money went up 155% vs last year, $248.0 million to $632.0 million (Q2 2026).",
+   "recorded": "replay"
+  },
+  {
+   "id": "contracts-RTX-Q2 2026",
+   "src": "contracts",
+   "t": "RTX",
+   "name": "RTX",
+   "public": "2026-09-30",
+   "why": "New government contract money went up 88% vs last year, $5.8 billion to $11.0 billion (Q2 2026).",
+   "recorded": "replay"
+  },
+  {
+   "id": "contracts-TXT-Q2 2026",
+   "src": "contracts",
+   "t": "TXT",
+   "name": "Textron",
+   "public": "2026-09-30",
+   "why": "New government contract money went up 495% vs last year, $129.0 million to $767.0 million (Q2 2026).",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-FUL-2026-09-30",
+   "src": "insiders",
+   "t": "FUL",
+   "name": "H.B. Fuller",
+   "public": "2026-09-30",
+   "share": 33,
+   "why": "3 insiders bought $300k worth within 2 weeks. The biggest buyer was 33% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "congress-HD-2026-10-05",
+   "src": "congress",
+   "t": "HD",
+   "name": "Home Depot",
+   "public": "2026-10-05",
+   "why": "2 House members bought it: David J. Taylor and Lloyd Doggett.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-AGMB-2026-10-07",
+   "src": "insiders",
+   "t": "AGMB",
+   "name": "Agomab Therapeutics",
+   "public": "2026-10-07",
+   "share": 35,
+   "why": "3 insiders bought $267k worth within 2 weeks. The biggest buyer was 35% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "congress-MSFT-2026-10-12",
+   "src": "congress",
+   "t": "MSFT",
+   "name": "Microsoft",
+   "public": "2026-10-12",
+   "why": "2 House members bought it: Cleo Fields and Lisa McClain.",
+   "recorded": "replay"
+  },
+  {
+   "id": "lobbying-CVX-Q3 2026",
+   "src": "lobbying",
+   "t": "CVX",
+   "name": "Chevron",
+   "public": "2026-10-20",
+   "why": "Lobbying spending went up 36% vs last year, $2.0 million to $2.8 million (Q3 2026).",
+   "recorded": "replay"
+  },
+  {
+   "id": "lobbying-F-Q3 2026",
+   "src": "lobbying",
+   "t": "F",
+   "name": "Ford",
+   "public": "2026-10-20",
+   "why": "Lobbying spending went up 65% vs last year, $0.7 million to $1.2 million (Q3 2026).",
+   "recorded": "replay"
+  },
+  {
+   "id": "lobbying-MRK-Q3 2026",
+   "src": "lobbying",
+   "t": "MRK",
+   "name": "Merck",
+   "public": "2026-10-20",
+   "why": "Lobbying spending went up 57% vs last year, $1.5 million to $2.4 million (Q3 2026).",
+   "recorded": "replay"
+  },
+  {
+   "id": "lobbying-NOC-Q3 2026",
+   "src": "lobbying",
+   "t": "NOC",
+   "name": "Northrop Grumman",
+   "public": "2026-10-20",
+   "why": "Lobbying spending went up 41% vs last year, $1.6 million to $2.2 million (Q3 2026).",
+   "recorded": "replay"
+  },
+  {
+   "id": "lobbying-UNH-Q3 2026",
+   "src": "lobbying",
+   "t": "UNH",
+   "name": "UnitedHealth",
+   "public": "2026-10-20",
+   "why": "Lobbying spending went up 35% vs last year, $1.6 million to $2.1 million (Q3 2026).",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-DX-2026-10-21",
+   "src": "insiders",
+   "t": "DX",
+   "name": "Dynex Capital",
+   "public": "2026-10-21",
+   "share": 59,
+   "why": "3 insiders bought $267k worth within 2 weeks. The biggest buyer was 59% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "congress-TSM-2026-10-22",
+   "src": "congress",
+   "t": "TSM",
+   "name": "Taiwan Semiconductor",
+   "public": "2026-10-22",
+   "why": "2 House members bought it: Gilbert Cisneros and Cleo Fields.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-RAPP-2026-10-22",
+   "src": "insiders",
+   "t": "RAPP",
+   "name": "Rapport Therapeutics",
+   "public": "2026-10-22",
+   "share": 71,
+   "why": "3 insiders bought $1.4 million worth within 2 weeks. The biggest buyer was 71% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-STC-2026-10-26",
+   "src": "insiders",
+   "t": "STC",
+   "name": "Stewart Information Services",
+   "public": "2026-10-26",
+   "share": 34,
+   "why": "3 insiders bought $284k worth within 2 weeks. The biggest buyer was 34% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-BBT-2026-10-29",
+   "src": "insiders",
+   "t": "BBT",
+   "name": "Beacon Financial",
+   "public": "2026-10-29",
+   "share": 40,
+   "why": "5 insiders bought $264k worth within 2 weeks. The biggest buyer was 40% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-NPB-2026-10-29",
+   "src": "insiders",
+   "t": "NPB",
+   "name": "Northpointe Bancshares",
+   "public": "2026-10-29",
+   "share": 85,
+   "why": "3 insiders bought $1.8 million worth within 2 weeks. The biggest buyer was 85% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-OCFC-2026-11-03",
+   "src": "insiders",
+   "t": "OCFC",
+   "name": "OceanFirst Financial",
+   "public": "2026-11-03",
+   "share": 64,
+   "why": "3 insiders bought $278k worth within 2 weeks. The biggest buyer was 64% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-TRTX-2026-11-03",
+   "src": "insiders",
+   "t": "TRTX",
+   "name": "TPG RE Finance Trust",
+   "public": "2026-11-03",
+   "share": 85,
+   "why": "3 insiders bought $299k worth within 2 weeks. The biggest buyer was 85% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-AN-2026-11-04",
+   "src": "insiders",
+   "t": "AN",
+   "name": "AutoNation",
+   "public": "2026-11-04",
+   "share": 72,
+   "why": "3 insiders bought $1.4 million worth within 2 weeks. The biggest buyer was 72% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-UPBD-2026-11-04",
+   "src": "insiders",
+   "t": "UPBD",
+   "name": "Upbound Group",
+   "public": "2026-11-04",
+   "share": 82,
+   "why": "3 insiders bought $547k worth within 2 weeks. The biggest buyer was 82% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "congress-BHE-2026-11-05",
+   "src": "congress",
+   "t": "BHE",
+   "name": "Benchmark Electronics",
+   "public": "2026-11-05",
+   "why": "2 House members bought it: Gilbert Cisneros and Josh Gottheimer.",
+   "recorded": "replay"
+  },
+  {
+   "id": "congress-NVDA-2026-11-05",
+   "src": "congress",
+   "t": "NVDA",
+   "name": "NVIDIA",
+   "public": "2026-11-05",
+   "why": "2 House members bought it: Cleo Fields and Maria Elvira Salazar.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-LBRT-2026-11-05",
+   "src": "insiders",
+   "t": "LBRT",
+   "name": "Liberty Energy",
+   "public": "2026-11-05",
+   "share": 58,
+   "why": "3 insiders bought $646k worth within 2 weeks. The biggest buyer was 58% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-LKQ-2026-11-06",
+   "src": "insiders",
+   "t": "LKQ",
+   "name": "LKQ",
+   "public": "2026-11-06",
+   "share": 50,
+   "why": "3 insiders bought $793k worth within 2 weeks. The biggest buyer was 50% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-MTDR-2026-11-06",
+   "src": "insiders",
+   "t": "MTDR",
+   "name": "Matador Resources",
+   "public": "2026-11-06",
+   "share": 47,
+   "why": "4 insiders bought $224k worth within 2 weeks. The biggest buyer was 47% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-FLOC-2026-11-09",
+   "src": "insiders",
+   "t": "FLOC",
+   "name": "Flowco Holdings",
+   "public": "2026-11-09",
+   "share": 72,
+   "why": "3 insiders bought $1.1 million worth within 2 weeks. The biggest buyer was 72% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-TTMI-2026-11-09",
+   "src": "insiders",
+   "t": "TTMI",
+   "name": "TTM Technologies",
+   "public": "2026-11-09",
+   "share": 67,
+   "why": "3 insiders bought $2.3 million worth within 2 weeks. The biggest buyer was 67% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "congress-META-2026-11-10",
+   "src": "congress",
+   "t": "META",
+   "name": "Meta Platforms",
+   "public": "2026-11-10",
+   "why": "2 House members bought it: Maria Elvira Salazar and Gilbert Cisneros.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-FUN-2026-11-10",
+   "src": "insiders",
+   "t": "FUN",
+   "name": "Six Flags",
+   "public": "2026-11-10",
+   "share": 99,
+   "why": "3 insiders bought $15.1 million worth within 2 weeks. The biggest buyer was 99% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-LBTY-2026-11-10",
+   "src": "insiders",
+   "t": "LBTY",
+   "name": "Liberty Global",
+   "public": "2026-11-10",
+   "share": 44,
+   "why": "3 insiders bought $4.5 million worth within 2 weeks. The biggest buyer was 44% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-TSM-2026-11-10",
+   "src": "insiders",
+   "t": "TSM",
+   "name": "Taiwan Semiconductor",
+   "public": "2026-11-10",
+   "share": 78,
+   "why": "3 insiders bought $382k worth within 2 weeks. The biggest buyer was 78% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-DOX-2026-11-12",
+   "src": "insiders",
+   "t": "DOX",
+   "name": "Amdocs",
+   "public": "2026-11-12",
+   "share": 66,
+   "why": "3 insiders bought $226k worth within 2 weeks. The biggest buyer was 66% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-GSM-2026-11-12",
+   "src": "insiders",
+   "t": "GSM",
+   "name": "Ferroglobe",
+   "public": "2026-11-12",
+   "share": 34,
+   "why": "3 insiders bought $222k worth within 2 weeks. The biggest buyer was 34% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-LRMR-2026-11-12",
+   "src": "insiders",
+   "t": "LRMR",
+   "name": "Larimar Therapeutics",
+   "public": "2026-11-12",
+   "share": 50,
+   "why": "5 insiders bought $372k worth within 2 weeks. The biggest buyer was 50% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-MP-2026-11-12",
+   "src": "insiders",
+   "t": "MP",
+   "name": "MP Materials",
+   "public": "2026-11-12",
+   "share": 59,
+   "why": "3 insiders bought $3.4 million worth within 2 weeks. The biggest buyer was 59% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-BW-2026-11-13",
+   "src": "insiders",
+   "t": "BW",
+   "name": "Babcock & Wilcox",
+   "public": "2026-11-13",
+   "share": 87,
+   "why": "3 insiders bought $744k worth within 2 weeks. The biggest buyer was 87% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-CSQR-2026-11-13",
+   "src": "insiders",
+   "t": "CSQR",
+   "name": "Csquare",
+   "public": "2026-11-13",
+   "share": 54,
+   "why": "3 insiders bought $454k worth within 2 weeks. The biggest buyer was 54% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-HPP-2026-11-13",
+   "src": "insiders",
+   "t": "HPP",
+   "name": "Hudson Pacific Properties",
+   "public": "2026-11-13",
+   "share": 75,
+   "why": "3 insiders bought $906k worth within 2 weeks. The biggest buyer was 75% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-KGS-2026-11-13",
+   "src": "insiders",
+   "t": "KGS",
+   "name": "Kodiak Gas Services",
+   "public": "2026-11-13",
+   "share": 83,
+   "why": "3 insiders bought $544k worth within 2 weeks. The biggest buyer was 83% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-ADIG-2026-11-16",
+   "src": "insiders",
+   "t": "ADIG",
+   "name": "ADI Global Distribution",
+   "public": "2026-11-16",
+   "share": 50,
+   "why": "3 insiders bought $201k worth within 2 weeks. The biggest buyer was 50% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-DKNG-2026-11-17",
+   "src": "insiders",
+   "t": "DKNG",
+   "name": "DraftKings",
+   "public": "2026-11-17",
+   "share": 69,
+   "why": "3 insiders bought $1.5 million worth within 2 weeks. The biggest buyer was 69% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-ITG-2026-11-17",
+   "src": "insiders",
+   "t": "ITG",
+   "name": "ITG",
+   "public": "2026-11-17",
+   "share": 88,
+   "why": "3 insiders bought $578k worth within 2 weeks. The biggest buyer was 88% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-PAM-2026-11-17",
+   "src": "insiders",
+   "t": "PAM",
+   "name": "Pampa Energía",
+   "public": "2026-11-17",
+   "share": 90,
+   "why": "3 insiders bought $7.4 million worth within 2 weeks. The biggest buyer was 90% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-TH-2026-11-17",
+   "src": "insiders",
+   "t": "TH",
+   "name": "Target Hospitality",
+   "public": "2026-11-17",
+   "share": 51,
+   "why": "3 insiders bought $608k worth within 2 weeks. The biggest buyer was 51% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-VISN-2026-11-17",
+   "src": "insiders",
+   "t": "VISN",
+   "name": "Vistance Networks",
+   "public": "2026-11-17",
+   "share": 90,
+   "why": "3 insiders bought $1.1 million worth within 2 weeks. The biggest buyer was 90% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-EQPT-2026-11-18",
+   "src": "insiders",
+   "t": "EQPT",
+   "name": "EquipmentShare",
+   "public": "2026-11-18",
+   "share": 45,
+   "why": "3 insiders bought $1.3 million worth within 2 weeks. The biggest buyer was 45% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-NPCE-2026-11-18",
+   "src": "insiders",
+   "t": "NPCE",
+   "name": "NeuroPace",
+   "public": "2026-11-18",
+   "share": 34,
+   "why": "3 insiders bought $302k worth within 2 weeks. The biggest buyer was 34% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-OFRM-2026-11-18",
+   "src": "insiders",
+   "t": "OFRM",
+   "name": "Once Upon a Farm",
+   "public": "2026-11-18",
+   "share": 66,
+   "why": "3 insiders bought $455k worth within 2 weeks. The biggest buyer was 66% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-RMIX-2026-11-18",
+   "src": "insiders",
+   "t": "RMIX",
+   "name": "Suncrete",
+   "public": "2026-11-18",
+   "share": 69,
+   "why": "3 insiders bought $343k worth within 2 weeks. The biggest buyer was 69% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-STWD-2026-11-18",
+   "src": "insiders",
+   "t": "STWD",
+   "name": "Starwood Property Trust",
+   "public": "2026-11-18",
+   "share": 78,
+   "why": "3 insiders bought $18.7 million worth within 2 weeks. The biggest buyer was 78% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-OBK-2026-11-19",
+   "src": "insiders",
+   "t": "OBK",
+   "name": "Origin Bancorp",
+   "public": "2026-11-19",
+   "share": 52,
+   "why": "3 insiders bought $386k worth within 2 weeks. The biggest buyer was 52% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-PAL-2026-11-19",
+   "src": "insiders",
+   "t": "PAL",
+   "name": "Proficient Auto Logistics",
+   "public": "2026-11-19",
+   "share": 55,
+   "why": "3 insiders bought $329k worth within 2 weeks. The biggest buyer was 55% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-TLSI-2026-11-19",
+   "src": "insiders",
+   "t": "TLSI",
+   "name": "TriSalus Life Sciences",
+   "public": "2026-11-19",
+   "share": 54,
+   "why": "3 insiders bought $294k worth within 2 weeks. The biggest buyer was 54% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-CRMD-2026-11-20",
+   "src": "insiders",
+   "t": "CRMD",
+   "name": "CorMedix",
+   "public": "2026-11-20",
+   "share": 69,
+   "why": "3 insiders bought $565k worth within 2 weeks. The biggest buyer was 69% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-CTGO-2026-11-20",
+   "src": "insiders",
+   "t": "CTGO",
+   "name": "Contango Silver & Gold",
+   "public": "2026-11-20",
+   "share": 53,
+   "why": "3 insiders bought $375k worth within 2 weeks. The biggest buyer was 53% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-PICS-2026-11-20",
+   "src": "insiders",
+   "t": "PICS",
+   "name": "PicS",
+   "public": "2026-11-20",
+   "share": 54,
+   "why": "3 insiders bought $557k worth within 2 weeks. The biggest buyer was 54% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-SEI-2026-11-20",
+   "src": "insiders",
+   "t": "SEI",
+   "name": "Solaris Energy Infrastructure",
+   "public": "2026-11-20",
+   "share": 47,
+   "why": "3 insiders bought $567k worth within 2 weeks. The biggest buyer was 47% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "congress-NOW-2026-11-23",
+   "src": "congress",
+   "t": "NOW",
+   "name": "ServiceNow",
+   "public": "2026-11-23",
+   "why": "2 House members bought it: Gilbert Cisneros and Harriet Hageman.",
+   "recorded": "replay"
+  },
+  {
+   "id": "congress-TXN-2026-11-23",
+   "src": "congress",
+   "t": "TXN",
+   "name": "Texas Instruments",
+   "public": "2026-11-23",
+   "why": "2 House members bought it: Thomas H. Kean and Harriet Hageman.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-APC-2026-11-23",
+   "src": "insiders",
+   "t": "APC",
+   "name": "Arko Petroleum",
+   "public": "2026-11-23",
+   "share": 69,
+   "why": "3 insiders bought $402k worth within 2 weeks. The biggest buyer was 69% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-CTVA-2026-11-23",
+   "src": "insiders",
+   "t": "CTVA",
+   "name": "Corteva",
+   "public": "2026-11-23",
+   "share": 57,
+   "why": "3 insiders bought $523k worth within 2 weeks. The biggest buyer was 57% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-ENOV-2026-11-23",
+   "src": "insiders",
+   "t": "ENOV",
+   "name": "Enovis",
+   "public": "2026-11-23",
+   "share": 33,
+   "why": "3 insiders bought $298k worth within 2 weeks. The biggest buyer was 33% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-ETN-2026-11-23",
+   "src": "insiders",
+   "t": "ETN",
+   "name": "Eaton",
+   "public": "2026-11-23",
+   "share": 37,
+   "why": "3 insiders bought $316k worth within 2 weeks. The biggest buyer was 37% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-FPS-2026-11-23",
+   "src": "insiders",
+   "t": "FPS",
+   "name": "Forgent Power Solutions",
+   "public": "2026-11-23",
+   "share": 60,
+   "why": "3 insiders bought $772k worth within 2 weeks. The biggest buyer was 60% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-GNL-2026-11-23",
+   "src": "insiders",
+   "t": "GNL",
+   "name": "Global Net Lease",
+   "public": "2026-11-23",
+   "share": 47,
+   "why": "3 insiders bought $206k worth within 2 weeks. The biggest buyer was 47% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-TMS-2026-11-23",
+   "src": "insiders",
+   "t": "TMS",
+   "name": "Teamshares",
+   "public": "2026-11-23",
+   "share": 71,
+   "why": "3 insiders bought $924k worth within 2 weeks. The biggest buyer was 71% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-COHR-2026-11-24",
+   "src": "insiders",
+   "t": "COHR",
+   "name": "Coherent",
+   "public": "2026-11-24",
+   "share": 93,
+   "why": "3 insiders bought $16.4 million worth within 2 weeks. The biggest buyer was 93% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-PED-2026-11-24",
+   "src": "insiders",
+   "t": "PED",
+   "name": "PEDEVCO",
+   "public": "2026-11-24",
+   "share": 53,
+   "why": "3 insiders bought $443k worth within 2 weeks. The biggest buyer was 53% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-GLXY-2026-11-25",
+   "src": "insiders",
+   "t": "GLXY",
+   "name": "Galaxy Digital",
+   "public": "2026-11-25",
+   "share": 90,
+   "why": "3 insiders bought $5.4 million worth within 2 weeks. The biggest buyer was 90% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-PRE-2026-11-25",
+   "src": "insiders",
+   "t": "PRE",
+   "name": "Prenetics Global",
+   "public": "2026-11-25",
+   "share": 58,
+   "why": "3 insiders bought $1.3 million worth within 2 weeks. The biggest buyer was 58% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-MNR-2026-11-30",
+   "src": "insiders",
+   "t": "MNR",
+   "name": "Mach Natural Resources",
+   "public": "2026-11-30",
+   "share": 90,
+   "why": "3 insiders bought $2.2 million worth within 2 weeks. The biggest buyer was 90% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-BHR-2026-12-01",
+   "src": "insiders",
+   "t": "BHR",
+   "name": "Braemar Hotels & Resorts",
+   "public": "2026-12-01",
+   "share": 61,
+   "why": "3 insiders bought $378k worth within 2 weeks. The biggest buyer was 61% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-IESC-2026-12-02",
+   "src": "insiders",
+   "t": "IESC",
+   "name": "IES Holdings",
+   "public": "2026-12-02",
+   "share": 55,
+   "why": "3 insiders bought $1.2 million worth within 2 weeks. The biggest buyer was 55% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "congress-LLY-2026-12-03",
+   "src": "congress",
+   "t": "LLY",
+   "name": "Eli Lilly",
+   "public": "2026-12-03",
+   "why": "2 House members bought it: Gilbert Cisneros and Harriet Hageman.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-GPRE-2026-12-03",
+   "src": "insiders",
+   "t": "GPRE",
+   "name": "Green Plains",
+   "public": "2026-12-03",
+   "share": 49,
+   "why": "3 insiders bought $215k worth within 2 weeks. The biggest buyer was 49% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "congress-PG-2026-12-04",
+   "src": "congress",
+   "t": "PG",
+   "name": "Procter & Gamble",
+   "public": "2026-12-04",
+   "why": "2 House members bought it: Maria Elvira Salazar and Lloyd Doggett.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-ECVT-2026-12-04",
+   "src": "insiders",
+   "t": "ECVT",
+   "name": "Ecovyst",
+   "public": "2026-12-04",
+   "share": 50,
+   "why": "3 insiders bought $401k worth within 2 weeks. The biggest buyer was 50% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-XRN-2026-12-04",
+   "src": "insiders",
+   "t": "XRN",
+   "name": "Chiron Real Estate",
+   "public": "2026-12-04",
+   "share": 91,
+   "why": "3 insiders bought $1.4 million worth within 2 weeks. The biggest buyer was 91% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-TISI-2026-12-07",
+   "src": "insiders",
+   "t": "TISI",
+   "name": "Team",
+   "public": "2026-12-07",
+   "share": 77,
+   "why": "3 insiders bought $1.1 million worth within 2 weeks. The biggest buyer was 77% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "congress-AAPL-2026-12-08",
+   "src": "congress",
+   "t": "AAPL",
+   "name": "Apple",
+   "public": "2026-12-08",
+   "why": "2 House members bought it: Ed Case and Maria Elvira Salazar.",
+   "recorded": "replay"
+  },
+  {
+   "id": "congress-AMZN-2026-12-08",
+   "src": "congress",
+   "t": "AMZN",
+   "name": "Amazon",
+   "public": "2026-12-08",
+   "why": "2 House members bought it: John McGuire and Maria Elvira Salazar.",
+   "recorded": "replay"
+  },
+  {
+   "id": "congress-AVGO-2026-12-08",
+   "src": "congress",
+   "t": "AVGO",
+   "name": "Broadcom",
+   "public": "2026-12-08",
+   "why": "2 House members bought it: David J. Taylor and John McGuire.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-CTRN-2026-12-09",
+   "src": "insiders",
+   "t": "CTRN",
+   "name": "Citi Trends",
+   "public": "2026-12-09",
+   "share": 55,
+   "why": "4 insiders bought $334k worth within 2 weeks. The biggest buyer was 55% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-LUMN-2026-12-09",
+   "src": "insiders",
+   "t": "LUMN",
+   "name": "Lumen Technologies",
+   "public": "2026-12-09",
+   "share": 50,
+   "why": "3 insiders bought $406k worth within 2 weeks. The biggest buyer was 50% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-CLF-2026-12-10",
+   "src": "insiders",
+   "t": "CLF",
+   "name": "Cleveland-Cliffs",
+   "public": "2026-12-10",
+   "share": 48,
+   "why": "3 insiders bought $2.3 million worth within 2 weeks. The biggest buyer was 48% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-UEC-2026-12-11",
+   "src": "insiders",
+   "t": "UEC",
+   "name": "Uranium Energy",
+   "public": "2026-12-11",
+   "share": 50,
+   "why": "3 insiders bought $252k worth within 2 weeks. The biggest buyer was 50% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-CAPL-2026-12-15",
+   "src": "insiders",
+   "t": "CAPL",
+   "name": "CrossAmerica Partners",
+   "public": "2026-12-15",
+   "share": 50,
+   "why": "3 insiders bought $383k worth within 2 weeks. The biggest buyer was 50% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "congress-GOOGL-2026-12-16",
+   "src": "congress",
+   "t": "GOOGL",
+   "name": "Alphabet",
+   "public": "2026-12-16",
+   "why": "2 House members bought it: David J. Taylor and Grace Meng.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-CMCL-2026-12-17",
+   "src": "insiders",
+   "t": "CMCL",
+   "name": "Caledonia Mining",
+   "public": "2026-12-17",
+   "share": 65,
+   "why": "3 insiders bought $385k worth within 2 weeks. The biggest buyer was 65% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-EQBK-2026-12-17",
+   "src": "insiders",
+   "t": "EQBK",
+   "name": "Equity Bancshares",
+   "public": "2026-12-17",
+   "share": 69,
+   "why": "3 insiders bought $292k worth within 2 weeks. The biggest buyer was 69% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-FISI-2026-12-17",
+   "src": "insiders",
+   "t": "FISI",
+   "name": "Financial Institutions",
+   "public": "2026-12-17",
+   "share": 25,
+   "why": "6 insiders bought $209k worth within 2 weeks. The biggest buyer was 25% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "congress-AMD-2026-12-18",
+   "src": "congress",
+   "t": "AMD",
+   "name": "AMD",
+   "public": "2026-12-18",
+   "why": "2 House members bought it: Gilbert Cisneros and Dan Newhouse.",
+   "recorded": "replay"
+  },
+  {
+   "id": "congress-DELL-2026-12-18",
+   "src": "congress",
+   "t": "DELL",
+   "name": "Dell",
+   "public": "2026-12-18",
+   "why": "2 House members bought it: Gilbert Cisneros and Dan Newhouse.",
+   "recorded": "replay"
+  },
+  {
+   "id": "congress-ETN-2026-12-18",
+   "src": "congress",
+   "t": "ETN",
+   "name": "Eaton",
+   "public": "2026-12-18",
+   "why": "2 House members bought it: David J. Taylor and Dan Newhouse.",
+   "recorded": "replay"
+  },
+  {
+   "id": "congress-AXP-2026-12-21",
+   "src": "congress",
+   "t": "AXP",
+   "name": "American Express",
+   "public": "2026-12-21",
+   "why": "2 House members bought it: Dan Newhouse and Jared Moskowitz.",
+   "recorded": "replay"
+  },
+  {
+   "id": "congress-PANW-2026-12-21",
+   "src": "congress",
+   "t": "PANW",
+   "name": "Palo Alto Networks",
+   "public": "2026-12-21",
+   "why": "2 House members bought it: Jonathan Jackson and Jared Moskowitz.",
+   "recorded": "replay"
+  },
+  {
+   "id": "congress-ACN-2026-12-22",
+   "src": "congress",
+   "t": "ACN",
+   "name": "Accenture",
+   "public": "2026-12-22",
+   "why": "2 House members bought it: Gilbert Cisneros and Lucy McBath.",
+   "recorded": "replay"
+  },
+  {
+   "id": "congress-APP-2026-12-22",
+   "src": "congress",
+   "t": "APP",
+   "name": "AppLovin",
+   "public": "2026-12-22",
+   "why": "2 House members bought it: Gilbert Cisneros and Lucy McBath.",
+   "recorded": "replay"
+  },
+  {
+   "id": "congress-CEG-2026-12-22",
+   "src": "congress",
+   "t": "CEG",
+   "name": "Constellation Energy",
+   "public": "2026-12-22",
+   "why": "2 House members bought it: Dan Newhouse and Lucy McBath.",
+   "recorded": "replay"
+  },
+  {
+   "id": "congress-CMS-2026-12-22",
+   "src": "congress",
+   "t": "CMS",
+   "name": "CMS Energy",
+   "public": "2026-12-22",
+   "why": "2 House members bought it: Gilbert Cisneros and Lucy McBath.",
+   "recorded": "replay"
+  },
+  {
+   "id": "congress-MRNA-2026-12-22",
+   "src": "congress",
+   "t": "MRNA",
+   "name": "Moderna",
+   "public": "2026-12-22",
+   "why": "2 House members bought it: Gilbert Cisneros and Lucy McBath.",
+   "recorded": "replay"
+  },
+  {
+   "id": "congress-SPCX-2026-12-22",
+   "src": "congress",
+   "t": "SPCX",
+   "name": "SpaceX",
+   "public": "2026-12-22",
+   "why": "2 House members bought it: Jared Moskowitz and Lucy McBath.",
+   "recorded": "replay"
+  },
+  {
+   "id": "congress-WDC-2026-12-22",
+   "src": "congress",
+   "t": "WDC",
+   "name": "Western Digital",
+   "public": "2026-12-22",
+   "why": "2 House members bought it: Gilbert Cisneros and Lucy McBath.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-ESOA-2026-12-23",
+   "src": "insiders",
+   "t": "ESOA",
+   "name": "Energy Services of America",
+   "public": "2026-12-23",
+   "share": 87,
+   "why": "3 insiders bought $994k worth within 2 weeks. The biggest buyer was 87% of that.",
+   "recorded": "replay"
+  },
+  {
+   "id": "insiders-FRME-2026-12-23",
+   "src": "insiders",
+   "t": "FRME",
+   "name": "First Merchants",
+   "public": "2026-12-23",
+   "share": 88,
+   "why": "4 insiders bought $455k worth within 2 weeks. The biggest buyer was 88% of that.",
+   "recorded": "replay"
+  }
+ ]
+}

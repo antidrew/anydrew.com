@@ -1,0 +1,23 @@
+{
+  "_note": "Companies checked for lobbying and contract growth. Lobbying: a pattern the filer's name must start with. Contracts: the recipient name searched on USAspending.",
+  "exclude": ["ANT"],
+  "lobbying": {
+    "LMT": ["lockheed martin corp", "Lockheed Martin"], "RTX": ["rtx corp", "RTX"], "BA": ["boeing company", "Boeing"],
+    "GD": ["general dynamics", "General Dynamics"], "NOC": ["northrop grumman", "Northrop Grumman"], "AMZN": ["amazon.com", "Amazon"],
+    "META": ["meta platforms", "Meta Platforms"], "GOOGL": ["google", "Alphabet"], "MSFT": ["microsoft", "Microsoft"], "AAPL": ["apple inc", "Apple"],
+    "NVDA": ["nvidia", "NVIDIA"], "ORCL": ["oracle", "Oracle"], "PFE": ["pfizer", "Pfizer"], "MRK": ["merck", "Merck"], "LLY": ["eli lilly", "Eli Lilly"],
+    "UNH": ["unitedhealth", "UnitedHealth"], "T": ["at&t", "AT&T"], "VZ": ["verizon", "Verizon"], "CMCSA": ["comcast", "Comcast"], "XOM": ["exxon", "Exxon Mobil"],
+    "CVX": ["chevron u.s.a", "Chevron"], "F": ["ford motor", "Ford"], "GM": ["general motors", "General Motors"], "UPS": ["ups (united parcel", "UPS"],
+    "FDX": ["fedex", "FedEx"], "QCOM": ["qualcomm", "Qualcomm"], "INTC": ["intel corp", "Intel"], "IBM": ["international business machines", "IBM"],
+    "CVS": ["cvs health", "CVS Health"], "HON": ["honeywell", "Honeywell"]
+  },
+  "contracts": {
+    "LMT": ["LOCKHEED MARTIN", "Lockheed Martin"], "RTX": ["RAYTHEON", "RTX"], "BA": ["BOEING", "Boeing"], "GD": ["GENERAL DYNAMICS", "General Dynamics"],
+    "NOC": ["NORTHROP GRUMMAN", "Northrop Grumman"], "LHX": ["L3HARRIS", "L3Harris"], "HII": ["HUNTINGTON INGALLS", "Huntington Ingalls"], "LDOS": ["LEIDOS", "Leidos"],
+    "BAH": ["BOOZ ALLEN", "Booz Allen Hamilton"], "SAIC": ["SCIENCE APPLICATIONS INTERNATIONAL", "SAIC"], "CACI": ["CACI", "CACI"], "PLTR": ["PALANTIR", "Palantir"],
+    "KTOS": ["KRATOS", "Kratos"], "AVAV": ["AEROVIRONMENT", "AeroVironment"], "MCK": ["MCKESSON", "McKesson"], "OSK": ["OSHKOSH", "Oshkosh"], "TXT": ["BELL TEXTRON", "Textron"],
+    "HON": ["HONEYWELL", "Honeywell"], "GE": ["GENERAL ELECTRIC", "GE Aerospace"], "ACN": ["ACCENTURE FEDERAL", "Accenture"], "MMS": ["MAXIMUS", "Maximus"], "PSN": ["PARSONS", "Parsons"],
+    "FLR": ["FLUOR", "Fluor"], "DELL": ["DELL FEDERAL", "Dell"], "BWXT": ["BWXT", "BWX Technologies"], "MRCY": ["MERCURY SYSTEMS", "Mercury Systems"], "CW": ["CURTISS-WRIGHT", "Curtiss-Wright"],
+    "GEO": ["GEO GROUP", "GEO Group"], "CXW": ["CORECIVIC", "CoreCivic"]
+  }
+}
