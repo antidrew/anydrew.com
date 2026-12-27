@@ -1,6 +1,6 @@
 // Every stock pick is one bar. The same bars rearrange into a picture for each project.
 {
-const N=PICKS.length,art=document.getElementById('art'),B=[];for(let i=0;i<N;i++){const b=document.createElement('b');b.style.width='100px';b.style.height='100px';b.style.transitionDelay=(i*2.2)+'ms';art.append(b);B.push(b)}
+const N=PICKS.length,art=document.getElementById('art'),B=[];for(let i=0;i<N;i++){const b=document.createElement('b');b.style.width='100px';b.style.height='100px';b.style.transitionDelay=(i*2.2)+'ms';b.style.transform=`translate(${innerWidth*.98}px,${innerHeight*.98}px) scale(0)`;art.append(b);B.push(b)}
 const R='#e4002b',K='#111',P=PICKS.map(p=>p.r.at(-1)-p.m.at(-1)).sort((a,b)=>a-b);
 const put=(i,x,y,w,h,r,c)=>{B[i].style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${w/100},${h/100})`;B[i].style.background=c};
 // on phones the art sits between the name and the project list
