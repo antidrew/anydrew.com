@@ -2,9 +2,8 @@
 window.ME={projects:[
 {id:"stocks",t:"Paper trading",y:26,get d(){return window.SCORE?`I made ${SCORE[1]} stock picks from public filings. ${SCORE[0]} beat the S&P`:"Stock picks from public filings, against the S&P"},u:"projects/stock-simulator/"},
 {id:"kaggle",t:"Obvious in Hindsight",y:26,d:"A small coding AI finds the right file, then writes the wrong fix",u:"projects/obvious-in-hindsight/"},
-{id:"split",t:"Split",y:26,d:"A squad that can run or shoot, but not both",u:"games/split.html"},
-{id:"goggle",t:"Goggle Chrome",y:24,d:"A web browser in 350 lines of Python",u:"projects/goggle-chrome/"},
-{id:"frappy",t:"Frappy Bird",y:21,d:"A Flappy Bird clone from 2021, and a newer one made of 5,775 dots",u:"projects/frappybird/"},
+{id:"goggle",t:"Goggle Chrome",y:24,d:"A web browser in 306 lines of Python",u:"projects/goggle-chrome/"},
+{id:"frappy",t:"Frappy Bird",y:21,d:"A Flappy Bird clone, redone with 5,775 dots",u:"projects/frappybird/"},
 {id:"codenames",t:"Codenames",y:19,d:"A bot giving clues to a copy of itself won every game",u:"projects/codenames/"}
 ]};
 // The 5,775 Kaggle attempts in order, 1 = passed

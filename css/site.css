@@ -12,8 +12,8 @@ a { color:inherit; text-decoration:none; }
 .top { position:relative; z-index:1; display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.4rem 2vw; }
 .top .me { padding:.5rem 0; } .me { display:inline-flex; align-items:center; gap:.5em; white-space:nowrap; } .me svg { width:1em; height:1em; margin:0; fill:none; stroke:currentColor; stroke-width:2; transition:transform .2s; } .me:hover svg { transform:translateX(-3px); } .top a:hover { color:var(--red); }
 .sr { position:absolute; width:1px; height:1px; margin:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-.tabs { display:flex; gap:1.3rem; } .tabs a { padding:.5rem 0; } .tabs a[aria-current] { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:6px; }
-@media (max-width:480px) { .top { font-size:15px; } .tabs { gap:1rem; white-space:nowrap; } }
+.tabs { display:flex; border:2px solid currentColor; } .tabs a { padding:.55rem .95rem; font-weight:600; line-height:1.2; } .tabs a[aria-current] { background:var(--ink); color:var(--bg); } .top .tabs a:not([aria-current]):hover { background:var(--red); color:#fff; } .top .tabs a[aria-current]:hover { color:var(--bg); }
+@media (max-width:480px) { .top { font-size:15px; } .tabs { white-space:nowrap; } .tabs a { padding:.55rem .7rem; } }
 .page { padding:8vh 2vw 5rem; }
 .page h1 { font-size:clamp(3.4rem,12vw,11rem); font-weight:800; letter-spacing:-.065em; line-height:.84; margin:0 0 8vh -.04em; }
 .page p { margin:0 0 1.2rem 41.66vw; max-width:34em; font-size:1.15rem; } .page p a { color:var(--red); text-decoration:underline; text-underline-offset:4px; }

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A Flappy Bird clone made in Unity in 2021.">
+    <title>Frappy Bird - Andrew Kim</title><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="../TemplateData/style.css">
+    <link rel="stylesheet" href="../../../css/site.css?v=7bedf8ab">
+    <style>
+        .game { position:relative; width:min(1280px, 100vw - 2.2rem, (100svh - 150px) * 16 / 9); aspect-ratio:16/9; margin:0 auto; overflow:hidden; background:#1f1f1f; }
+        #unityContainer { position:absolute; inset:0; width:100% !important; height:100% !important; } #unityContainer canvas { width:100% !important; height:100% !important; }
+        .full { width:min(1280px, 100vw - 2.2rem, (100svh - 150px) * 16 / 9); margin:0 auto; text-align:right; } .full button { font:inherit; color:inherit; background:none; border:0; padding:.5rem 0; cursor:pointer; } .full button:hover { color:var(--red); }
+    </style>
+    <script src="../TemplateData/UnityProgress.js"></script>
+    <script src="../Build/UnityLoader.js"></script>
+    <script>var unityInstance = UnityLoader.instantiate("unityContainer", "../Build/webgl.json", { onProgress: UnityProgress });</script>
+</head>
+<body>
+    <header class="top"><a class="me" href="../../../"><svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 16 16"><path d="M7 2.5 1.5 8 7 13.5M2 8h13"/></svg><span>Andrew Kim</span></a><script src="../../../js/back.js?v=42acb91d"></script><nav class="tabs"><a href="../">Dots</a><a href="./" aria-current="page">Original</a></nav></header>
+    <h1 class="sr">Frappy Bird</h1>
+    <main class="game"><div id="unityContainer"></div></main>
+    <p class="full"><button type="button" onclick="unityInstance.SetFullscreen(1)">Fullscreen</button></p>
+</body>
+</html>
