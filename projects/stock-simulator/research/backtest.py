@@ -54,13 +54,23 @@ def read_quarter(blob):
     return d.loc[(d.px > 0) & (lag >= 0) & (lag <= 10), ["cik", "t", "name", "who", "boss", "filed", "trade", "px", "val"]]
 
 
+def sec_file(y, q):
+    """The SEC moved its folder in 2026: older quarters stayed in the first, newer ones are in the second."""
+    url = "https://www.sec.gov/files/{}/data/insider-transactions-data-sets/{}q{}_form345.zip"
+    try:
+        return get(url.format("structureddata", y, q))
+    except urllib.error.HTTPError as e:
+        if e.code != 404: raise
+        return get(url.format("datastandardsinnovation", y, q))
+
+
 def load_filings(first=2009):
     parts, today = [], dt.date.today()
     for y in range(first, today.year + 1):
         for q in range(1, 5):
             if dt.date(y, q * 3 - 2, 1) > today: break
             try:
-                parts.append(read_quarter(get(f"https://www.sec.gov/files/structureddata/data/insider-transactions-data-sets/{y}q{q}_form345.zip")))
+                parts.append(read_quarter(sec_file(y, q)))
             except urllib.error.HTTPError as e:
                 print(f"{y}q{q}: HTTP {e.code}")
                 if (today - dt.date(y, q * 3 - 2, 1)).days > 250: raise      # only the newest quarters may be missing
