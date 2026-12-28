@@ -1,0 +1,31 @@
+name: Insider backtest
+on:
+  push:
+    branches: [backtest]
+    paths: ["projects/stock-simulator/research/*.py", ".github/workflows/backtest.yml"]
+permissions:
+  contents: write
+concurrency: backtest
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pandas numpy scipy
+      - run: python test_backtest.py
+        working-directory: projects/stock-simulator/research
+      - run: python -u backtest.py 2>&1 | tee run.log
+        shell: bash
+        working-directory: projects/stock-simulator/research
+      - name: Save results to this branch
+        if: always()
+        run: |
+          mkdir -p projects/stock-simulator/research/results
+          cp projects/stock-simulator/research/run.log projects/stock-simulator/research/results/ || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects/stock-simulator/research/results
+          git diff --cached --quiet || (git commit -m "Backtest results" && git push)
