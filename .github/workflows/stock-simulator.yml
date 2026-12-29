@@ -2,6 +2,7 @@ name: Update stock simulator
 on:
   schedule:
     - cron: "41 3 * * 2-6"   # Monday to Friday evening in the US, after the day's filings
+    - cron: "17 6 * * 2-6"   # second try, because GitHub sometimes skips a scheduled run
   workflow_dispatch:
 permissions:
   contents: write
