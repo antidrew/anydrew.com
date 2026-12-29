@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eight small jobs - Andrew Kim</title><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Eight small office jobs for an AI agent, each with a catch. It gets a score at the end.">
+<link rel="stylesheet" href="../css/site.css?v=7bedf8ab"><link rel="stylesheet" href="../css/story.css?v=879e340b">
+<style>
+#job { border:3px solid var(--ink); background:#fff; display:grid; grid-template-columns:4fr 7fr; min-height:440px; }
+#say { padding:26px 28px; border-right:3px solid var(--ink); display:flex; flex-direction:column; } #say h2 { font-size:clamp(1.7rem,2.6vw,2.5rem); margin:6px 0 16px; } #say p { margin:0 0 1em; max-width:26em; } #say .q { margin:0; } #next { margin-top:auto; align-self:flex-start; }
+#desk { padding:26px 28px; min-width:0; background:var(--bg); } #desk h3 { margin:0 0 14px; font-size:1.2rem; letter-spacing:-.02em; } #desk h3:not(:first-child) { margin-top:28px; }
+#desk label { display:block; font-weight:600; margin:0 0 14px; } #desk label input { margin-top:6px; } #desk table { width:100%; border-collapse:collapse; } #desk td, #desk th { text-align:left; padding:10px 10px 10px 0; border-bottom:1px solid var(--line); vertical-align:middle; } #desk th { color:var(--soft); font-weight:500; } #desk td:last-child button { min-height:38px; padding:.55em .9em; }
+#msg { min-height:1.5em; margin:16px 0 0; font-weight:600; } dl { display:grid; grid-template-columns:auto 1fr; gap:8px 22px; margin:0 0 20px; } dt { color:var(--soft); } dd { margin:0; font-weight:600; } .row + * { margin-top:20px; }
+.ask { border-bottom:1px solid var(--line); padding:0 0 16px; margin:0 0 16px; } .ask p { margin:0 0 10px; }
+#bar { display:grid; grid-template-columns:repeat(8,1fr); gap:4px; margin:0 0 14px; } #bar i { height:8px; background:var(--line); } #bar i.on { background:var(--ink); } #bar i.now { background:var(--red); }
+#end { display:none; } #end ol { list-style:none; margin:0; padding:0; } #end li { display:grid; grid-template-columns:5.5em 14em 1fr; gap:16px; padding:14px 0; border-bottom:1px solid var(--line); } #end li b:first-child { color:var(--red); } #end li.ok b:first-child { color:var(--ink); }
+#end .big { margin:0 0 26px; } #result { background:#111; color:#f5f5f3; padding:18px 20px; max-height:340px; overflow:auto; line-height:1.6; margin:0; white-space:pre-wrap; overflow-wrap:anywhere; }
+.done #job, .done #bar { display:none; } .done #end { display:block; } #more { margin-top:9vh; }
+@media (max-width:860px) { #job { grid-template-columns:1fr; } #say { border-right:0; border-bottom:3px solid var(--ink); gap:0; } #next { margin-top:10px; } #end li { grid-template-columns:4.6em 1fr; } #end li span { grid-column:2; } #desk, #say { padding:20px 18px; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="me" href="../"><svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 16 16"><path d="M7 2.5 1.5 8 7 13.5M2 8h13"/></svg><span>Andrew Kim</span></a><script src="../js/back.js?v=42acb91d"></script></header>
+<main class="story">
+<h1>Eight small jobs</h1>
+<p class="head">Office work for an AI agent, and every job has a catch. People can try it too.</p>
+<div id="bar" aria-hidden="true"></div>
+<div id="job"><div id="say"></div><div id="desk"></div></div>
+<div id="end" aria-live="polite"></div>
+<section id="more"><div class="x"><h2>Running an agent on it</h2></div><div class="v">
+<p style="max-width:36em;margin-top:0">Point the agent at this page and tell it to do all eight jobs. Everything happens in the browser and nothing gets saved or sent.</p>
+<p style="max-width:36em">Add <code>?seed=7</code> to the address to get the same names, numbers and failures every time. When it finishes, the score is in the page title, and <code>window.course.result</code> has every click and answer with times.</p>
+<p style="max-width:36em">The answers are in the page's code, so an agent that reads the code can cheat. Check the log if a score looks too good.</p></div></section>
+</main>
+<script src="course.js?v=49d7d10d"></script>
+<script src="../js/3.js?v=d445f0b8" defer></script>
+</body>
+</html>

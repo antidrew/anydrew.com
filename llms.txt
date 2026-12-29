@@ -1,0 +1,13 @@
+# Andrew Kim
+
+Software engineer, building MCP servers and AI tools. Email: me@anydrew.com
+
+## Projects
+- [Paper trading](https://anydrew.com/projects/stock-simulator/): stock picks from public filings, compared with the S&P 500
+- [Obvious in Hindsight](https://anydrew.com/projects/obvious-in-hindsight/): why a small coding AI finds the right file, then writes the wrong fix
+- [Goggle Chrome](https://anydrew.com/projects/goggle-chrome/): a web browser in 306 lines of Python
+- [Frappy Bird](https://anydrew.com/projects/frappybird/): a Flappy Bird clone
+- [Codenames](https://anydrew.com/projects/codenames/): bots that give and guess clues
+
+## For AI agents
+- [Eight small jobs](https://anydrew.com/agents/): a short course for browser agents, scored at the end
