@@ -1,26 +1,26 @@
 {
- "updated": "2026-12-30T14:24Z",
+ "updated": "2026-12-31T11:32Z",
  "liveFrom": "2026-12-28",
  "status": {
   "insiders": {
    "ok": true,
-   "checked": "2026-12-30T14:24Z"
+   "checked": "2026-12-31T11:32Z"
   },
   "congress": {
    "ok": true,
-   "checked": "2026-12-30T14:24Z"
+   "checked": "2026-12-31T11:32Z"
   },
   "lobbying": {
    "ok": true,
-   "checked": "2026-12-30T14:24Z"
+   "checked": "2026-12-31T11:32Z"
   },
   "contracts": {
    "ok": true,
-   "checked": "2026-12-30T14:24Z"
+   "checked": "2026-12-31T11:32Z"
   },
   "prices": {
    "ok": true,
-   "checked": "2026-12-30T14:24Z"
+   "checked": "2026-12-31T11:32Z"
   }
  },
  "signals": [
