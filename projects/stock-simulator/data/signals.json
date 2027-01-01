@@ -1,26 +1,26 @@
 {
- "updated": "2026-12-31T14:36Z",
+ "updated": "2027-01-01T11:48Z",
  "liveFrom": "2026-12-28",
  "status": {
   "insiders": {
    "ok": true,
-   "checked": "2026-12-31T14:36Z"
+   "checked": "2027-01-01T11:48Z"
   },
   "congress": {
    "ok": true,
-   "checked": "2026-12-31T14:36Z"
+   "checked": "2027-01-01T11:48Z"
   },
   "lobbying": {
    "ok": true,
-   "checked": "2026-12-31T14:36Z"
+   "checked": "2027-01-01T11:48Z"
   },
   "contracts": {
    "ok": true,
-   "checked": "2026-12-31T14:36Z"
+   "checked": "2027-01-01T11:48Z"
   },
   "prices": {
    "ok": true,
-   "checked": "2026-12-31T14:36Z"
+   "checked": "2027-01-01T11:48Z"
   }
  },
  "signals": [
@@ -1077,6 +1077,51 @@
    "share": 88,
    "why": "4 insiders bought $455k total. 88% of it was one person.",
    "recorded": "replay"
+  },
+  {
+   "id": "contracts-GD-Q3 2026",
+   "src": "contracts",
+   "t": "GD",
+   "name": "General Dynamics",
+   "public": "2027-01-01",
+   "why": "Contracts up 163% from last year, $6.3 billion to $16.5 billion (Q3 2026).",
+   "recorded": "2027-01-01T11:48Z"
+  },
+  {
+   "id": "contracts-PLTR-Q3 2026",
+   "src": "contracts",
+   "t": "PLTR",
+   "name": "Palantir",
+   "public": "2027-01-01",
+   "why": "Contracts up 151% from last year, $448.3 million to $1.1 billion (Q3 2026).",
+   "recorded": "2027-01-01T11:48Z"
+  },
+  {
+   "id": "contracts-GE-Q3 2026",
+   "src": "contracts",
+   "t": "GE",
+   "name": "GE Aerospace",
+   "public": "2027-01-01",
+   "why": "Contracts up 62% from last year, $505.9 million to $821.7 million (Q3 2026).",
+   "recorded": "2027-01-01T11:48Z"
+  },
+  {
+   "id": "contracts-GEO-Q3 2026",
+   "src": "contracts",
+   "t": "GEO",
+   "name": "GEO Group",
+   "public": "2027-01-01",
+   "why": "Contracts up 55% from last year, $336.2 million to $521.0 million (Q3 2026).",
+   "recorded": "2027-01-01T11:48Z"
+  },
+  {
+   "id": "contracts-HON-Q3 2026",
+   "src": "contracts",
+   "t": "HON",
+   "name": "Honeywell",
+   "public": "2027-01-01",
+   "why": "Contracts up 54% from last year, $924.2 million to $1.4 billion (Q3 2026).",
+   "recorded": "2027-01-01T11:48Z"
   }
  ]
 }
