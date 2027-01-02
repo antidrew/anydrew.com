@@ -1,26 +1,26 @@
 {
- "updated": "2027-01-01T14:59Z",
+ "updated": "2027-01-02T10:48Z",
  "liveFrom": "2026-12-28",
  "status": {
   "insiders": {
    "ok": true,
-   "checked": "2027-01-01T14:59Z"
+   "checked": "2027-01-02T10:48Z"
   },
   "congress": {
    "ok": true,
-   "checked": "2027-01-01T14:59Z"
+   "checked": "2027-01-02T10:48Z"
   },
   "lobbying": {
    "ok": true,
-   "checked": "2027-01-01T14:59Z"
+   "checked": "2027-01-02T10:48Z"
   },
   "contracts": {
    "ok": true,
-   "checked": "2027-01-01T14:59Z"
+   "checked": "2027-01-02T10:48Z"
   },
   "prices": {
    "ok": true,
-   "checked": "2027-01-01T14:59Z"
+   "checked": "2027-01-02T10:48Z"
   }
  },
  "signals": [
@@ -1122,6 +1122,24 @@
    "public": "2027-01-01",
    "why": "Contracts up 54% from last year, $924.2 million to $1.4 billion (Q3 2026).",
    "recorded": "2027-01-01T11:48Z"
+  },
+  {
+   "id": "congress-GOOG-2026-12-31",
+   "src": "congress",
+   "t": "GOOG",
+   "name": "GOOG",
+   "public": "2026-12-31",
+   "why": "Bought by Jared Moskowitz and Cleo Fields.",
+   "recorded": "2027-01-02T10:48Z"
+  },
+  {
+   "id": "congress-MU-2026-12-31",
+   "src": "congress",
+   "t": "MU",
+   "name": "MU",
+   "public": "2026-12-31",
+   "why": "Bought by John J Mr McGuire and Cleo Fields.",
+   "recorded": "2027-01-02T10:48Z"
   }
  ]
 }
